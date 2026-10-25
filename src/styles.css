@@ -1167,7 +1167,6 @@ dd {
 
 @media (max-width: 1100px) {
   .topbar {
-    position: static;
     height: auto;
     grid-template-columns: minmax(0, 1fr) auto;
     row-gap: var(--space-2);
