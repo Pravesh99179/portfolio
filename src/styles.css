@@ -199,7 +199,7 @@ img {
 .nav {
   display: flex;
   flex-wrap: wrap;
-  column-gap: 0.3em;
+  column-gap: 1.25em;
   padding-inline: 16px;
 }
 
@@ -215,11 +215,9 @@ img {
 
 .nav a[aria-current="page"] {
   font-weight: var(--weight-medium);
-}
-
-.nav a span {
-  color: var(--text-2);
-  font-weight: var(--weight-regular);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
 }
 
 .topbar-end {

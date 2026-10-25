@@ -20,9 +20,9 @@ export default function Header() {
         </Link>
       </div>
       <nav aria-label="Primary" className="nav">
-        {links.map((l, i) => (
+        {links.map((l) => (
           <NavLink key={l.to} to={l.to} end={l.to === "/"}>
-            {l.label}{i < links.length - 1 && <span aria-hidden="true">,</span>}
+            {l.label}
           </NavLink>
         ))}
       </nav>

@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import Contact from "../components/Contact";
 import Sequence from "../components/Sequence";
+import Timeline from "../components/Timeline";
 import { featured, findCaseStudy, type Block } from "../content/caseStudies";
 import NotFound from "./NotFound";
 
@@ -29,6 +30,7 @@ function renderBlock(block: Block, i: number) {
         {block.type === "text" && block.body.map((p) => <p key={p}>{p}</p>)}
         {block.type !== "text" && block.intro && <p>{block.intro}</p>}
         {block.type === "sequence" && <Sequence steps={block.steps} />}
+        {block.type === "timeline" && <Timeline rows={block.rows} caption={block.caption} />}
         {block.type === "list" && (
           <dl className="cs-list">
             {block.items.map((it) => (

@@ -26,7 +26,7 @@ export default function Experience() {
       <section className="block" aria-labelledby="roles-title">
         <h2 id="roles-title">Roles</h2>
         <ol className="roles">
-          {experience.map((r) => (
+          {experience.filter((r) => r.company !== "Technotix BU").map((r) => (
             <li key={r.title + r.start} className="role">
               <div className="role-head">
                 <h3>{r.title}</h3>

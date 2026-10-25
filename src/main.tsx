@@ -5,6 +5,10 @@ import "@fontsource-variable/geist";
 import "./styles.css";
 import App from "./App";
 
+if (import.meta.env.DEV) {
+  import("@locator/runtime").then(({ default: setupLocatorUI }) => setupLocatorUI());
+}
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>

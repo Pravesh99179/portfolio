@@ -2,6 +2,12 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react({
+      babel: {
+        plugins: [["@locator/babel-jsx/dist", { env: "development" }]],
+      },
+    }),
+  ],
   build: { target: "es2020", cssCodeSplit: true },
 });
