@@ -2,6 +2,7 @@ import CareerTimeline from "../components/CareerTimeline";
 import Contact from "../components/Contact";
 import PageIntro from "../components/PageIntro";
 import { certifications, education, experience } from "../content/site";
+import { Reveal } from "../design-system";
 
 const range = (start: string, end: string | null) => {
   const fmt = (ym: string) =>
@@ -26,8 +27,8 @@ export default function Experience() {
       <section className="block" aria-labelledby="roles-title">
         <h2 id="roles-title">Roles</h2>
         <ol className="roles">
-          {experience.filter((r) => r.company !== "Technotix BU").map((r) => (
-            <li key={r.title + r.start} className="role">
+          {experience.filter((r) => r.company !== "Technotix BU").map((r, i) => (
+            <Reveal as="li" key={r.title + r.start} className="role" index={i}>
               <div className="role-head">
                 <h3>{r.title}</h3>
                 <p className="meta">{r.company} · {r.place} · {range(r.start, r.end)}</p>
@@ -35,7 +36,7 @@ export default function Experience() {
               <ul className="role-highlights">
                 {r.highlights.map((h) => <li key={h}>{h}</li>)}
               </ul>
-            </li>
+            </Reveal>
           ))}
         </ol>
       </section>

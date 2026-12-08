@@ -1,0 +1,47 @@
+.ds-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  justify-self: start;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px 4px 9px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: var(--weight-medium);
+}
+
+.ds-badge-dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+.ds-badge-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: ds-badge-pulse 2s var(--ease-out) infinite;
+}
+
+@keyframes ds-badge-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-badge-dot::after {
+    animation: none;
+  }
+}

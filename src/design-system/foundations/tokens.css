@@ -1,0 +1,91 @@
+/*
+ * Design tokens: the single source of truth for color, type, space, radius, and motion.
+ * Color values follow the Geist values in the Vercel brand foundation. Do not hard-code
+ * any of these values in component or page CSS; reference the variable instead.
+ */
+:root {
+  color-scheme: light dark;
+  --font-sans: "Geist Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", monospace;
+
+  --bg: oklch(1 0 0);
+  --bg-2: oklch(0.984 0 0);
+  --text: oklch(0.205 0 0);
+  --text-2: oklch(0.42 0 0);
+  --border: oklch(0 0 0 / 0.1);
+  --border-strong: oklch(0 0 0 / 0.21);
+  --bar-muted: oklch(0.732 0 0);
+  --focus: oklch(57.61% 0.2508 258.23);
+  --contrast-bg: oklch(0.205 0 0);
+  --contrast-text: oklch(0.946 0 0);
+  --contrast-text-2: oklch(0.72 0 0);
+  --contrast-border: oklch(1 0 0 / 0.24);
+  /* Which portrait art shows: black-on-white in light, white-on-black in dark. */
+  --show-on-light: block;
+  --show-on-dark: none;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --radius-small: 6px;
+  --radius: 8px;
+  --radius-pill: 999px;
+
+  /* Motion. Every animation in the site reads from these, so the feel can be tuned in one place. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 160ms;
+  --dur: 320ms;
+  --dur-slow: 600ms;
+  --dur-reveal: 900ms;
+  --stagger: 60ms;
+
+  --weight-regular: 400;
+  --weight-heading: 450;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+}
+
+/* Dark tokens apply from the system setting unless the visitor picked light, or when they picked dark. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: oklch(0 0 0);
+    --bg-2: oklch(0.027 0 0);
+    --text: oklch(0.946 0 0);
+    --text-2: oklch(0.706 0 0);
+    --border: oklch(1 0 0 / 0.13);
+    --border-strong: oklch(1 0 0 / 0.24);
+    --bar-muted: oklch(0.39 0 0);
+    --focus: oklch(71.7% 0.1648 250.794);
+    --contrast-bg: oklch(0.16 0 0);
+    --show-on-light: none;
+    --show-on-dark: block;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: oklch(0 0 0);
+  --bg-2: oklch(0.027 0 0);
+  --text: oklch(0.946 0 0);
+  --text-2: oklch(0.706 0 0);
+  --border: oklch(1 0 0 / 0.13);
+  --border-strong: oklch(1 0 0 / 0.24);
+  --bar-muted: oklch(0.39 0 0);
+  --focus: oklch(71.7% 0.1648 250.794);
+  --contrast-bg: oklch(0.16 0 0);
+  --show-on-light: none;
+  --show-on-dark: block;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}

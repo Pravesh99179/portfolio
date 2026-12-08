@@ -1,0 +1,79 @@
+# Interactions
+
+Every interaction and animation on the site: what it does, where it is used, how it is built, and how it behaves with reduced motion. The direction is **minimal but playful**: monochrome, typographic, and quiet at rest, with small rewards on hover and on scroll.
+
+All timings come from the motion tokens in `src/design-system/foundations/tokens.css`:
+
+| Token | Value | Used for |
+| --- | --- | --- |
+| `--ease-out` | `cubic-bezier(0.22, 1, 0.36, 1)` | Entrances, hovers. The default. |
+| `--ease-spring` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Small overshoots: arrows, tags, magnetic return |
+| `--ease-in-out` | `cubic-bezier(0.65, 0, 0.35, 1)` | Theme reveal, wave |
+| `--dur-fast` / `--dur` / `--dur-slow` / `--dur-reveal` | 160 / 320 / 600 / 900 ms | Color changes / hovers / larger moves / scroll reveals |
+| `--stagger` | 60 ms | Delay between list items in `Reveal` |
+
+## Principles
+
+1. **Motion explains or rewards; it never blocks.** Content is never hidden behind an animation the visitor has to wait for.
+2. **Transform and opacity only**, so animations stay on the compositor and don't cause layout work.
+3. **Reduced motion is a first-class path.** Each primitive has a CSS fallback, JS-driven motion checks `useReducedMotion`, and `utilities.css` shortens anything left over.
+4. **Pointer effects are mouse-only.** `useFinePointer` keeps them off touch devices.
+5. **Screen readers get plain text.** Split or rolled text keeps one visually hidden copy and hides the decorative copy.
+
+## Design-system motion primitives
+
+| Primitive | What it does | Where | Reduced motion |
+| --- | --- | --- | --- |
+| `RollText` | Letter-roll hover: letters slide up and a copy rolls in from below, staggered 14ms per letter. Triggered by the closest `a`, `button` or `.ds-roll-trigger`. | Nav links, identity, all `Button` labels, "Let's talk" | No movement |
+| `SplitReveal` | Words rise out of a mask one by one (default 32ms stagger) when on screen. `offset` lets two in one heading stagger as one. | Home statement, every `PageIntro` title, case study titles | Shown at once |
+| `Reveal` | Fade plus an 18px lift the first time it enters the viewport. `index` staggers lists. | Work cards, rows, principles, roles, tools, contact rows, case-study sections | Shown at once |
+| `Marquee` | Infinite ticker; the track is rendered twice and slid -50%. Pauses on hover, with faded edges. | Home skills ticker, About companies strip | Static wrapping row |
+| `CountUp` | Counts 0 → value with an ease-out cubic over 1.4s when on screen. Only for real, derived numbers. | Home stats | Final value |
+| `Magnetic` | Content leans toward the pointer (strength × offset) and springs back on leave. | Closing CTA arrow | Off |
+| `CursorFollower` | A pill trails the pointer over an area with a 0.2 lerp per frame, and scales in with a spring. | Selected work cards ("View case study") | Follows without lag; off on touch |
+| `ScrollProgress` | A 2px bar that fills with page scroll. Uses CSS `animation-timeline: scroll()` with a JS fallback. | Case study pages | Still works (it reports position, it isn't decoration) |
+
+## Atom-level micro-interactions
+
+| Interaction | Where | Detail |
+| --- | --- | --- |
+| Arrow nudge | `Button iconEnd`, `ArrowLink` | Arrow moves 3px in its direction (↗ moves diagonally, ← moves left) with `--ease-spring` |
+| Underline draw | `ArrowLink` | The underline grows from the left via `background-size` |
+| Press | `Button` | `scale(0.97)` on `:active` |
+| Icon spin | `IconButton` | -20° on hover, -90° on press |
+| Tag lift | `Tag` | 2px up and -1.5° tilt on hover |
+| Field underline fill | `Input`, `Textarea` | The bottom border fills with `--text` from the left on focus |
+| Live dot | `Badge tone="live"` | The dot pulses outward every 2s |
+| Copy confirm | `CopyButton` | The label swaps to "Copied ✓" for 2s, announced through a live region |
+
+## Site-level interactions
+
+| Interaction | File | Detail |
+| --- | --- | --- |
+| Sliding nav pill | `components/Header.tsx`, `.nav-pill` | One pill sits under the current page and slides to hovered or focused links, then returns on leave. Positions are written to CSS variables (`--pill-x/y/w/h`). |
+| Theme reveal | `components/ThemeToggle.tsx` | The new theme grows as a circle from the toggle, using the View Transitions API and a `clip-path` animation (600ms). Falls back to an instant switch. |
+| Page enter | `App.tsx`, `.page-enter` | The main column fades and rises 12px on every route change (keyed by path). |
+| Grid overlay | `components/GridOverlay.tsx` | Press **G** to show the three-column layout and a 12-column grid in the main column, with columns dropping in 30ms apart and a toast. Ignored while typing or with modifier keys. |
+| Wave | `AsideLeft.tsx`, `.hello .wave` | The "!" in "Hello!" wiggles once on load and again on hover. |
+| Focus list slide | `AsideLeft.tsx`, `.focus-mark` | Hovering a focus area reveals a spinning ◆ that pushes the text right. |
+| Portrait tilt | `AsideRight.tsx`, `.portrait-frame` | On hover the frame rotates 2.5°, rounds its corners and the photo zooms slightly. |
+| Card pick-up | `WorkList.tsx`, `.cover-type` | The typographic cover lifts 4px, tilts -0.6°, rounds to 24px, and the title slides 6px. |
+| Row sweep | `WorkList.tsx`, `.row::before` | A `--bg-2` fill sweeps in from the left and the index number nudges right. |
+| Timeline grow | `Timeline.tsx` | Bars grow from their start date with `scaleX`, 90ms apart, when the chart scrolls in. Hovering a row darkens its bar. |
+| Tool slide | `About.tsx`, `.tools li` | Toolkit cards slide 6px right with a spring. |
+| Closing CTA | `Contact.tsx` | "Let's talk" letter-rolls, and the circular arrow fills, rotates to ↗ and is magnetic. |
+
+## Reference sources
+
+These patterns were adapted from the Framer reference sites:
+
+- Letter-roll hover and infinite marquee: Loop agency template.
+- Availability pill, count-up stats and the live clock: Kima and Owen.
+- Grid overlay on **G**, scroll progress and the numbered index: Bellatrix.
+- Numbered work lists with hover states, the cursor-following label, magnetic CTA and stacked statement typography: TD Alexfolio, Portavia, Mara Ellis.
+
+## Adding an interaction
+
+1. If it's reusable, build it as a design-system primitive (see [DesignSystem.md](DesignSystem.md)). If it's specific to one place, keep it in that component's CSS in `styles.css`.
+2. Use motion tokens, animate only `transform` and `opacity` where possible, and add a reduced-motion fallback.
+3. Add a row to the right table above with where it is used.

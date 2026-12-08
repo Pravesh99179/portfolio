@@ -1,0 +1,22 @@
+.ds-scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  height: 2px;
+  background: var(--text);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+@supports (animation-timeline: scroll()) {
+  .ds-scroll-progress {
+    animation: ds-scroll-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes ds-scroll-progress {
+  to {
+    transform: scaleX(1);
+  }
+}

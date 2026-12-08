@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
+import { ArrowLink, Reveal, ScrollProgress, SplitReveal } from "../design-system";
 import Contact from "../components/Contact";
 import Sequence from "../components/Sequence";
 import Timeline from "../components/Timeline";
@@ -9,22 +10,22 @@ import NotFound from "./NotFound";
 function renderBlock(block: Block, i: number) {
   if (block.type === "image") {
     return (
-      <figure key={i} className="cs-figure">
+      <Reveal as="figure" key={i} className="cs-figure">
         <img src={block.src} alt={block.alt} loading="lazy" decoding="async" />
         {block.caption && <figcaption>{block.caption}</figcaption>}
-      </figure>
+      </Reveal>
     );
   }
   if (block.type === "video") {
     return (
-      <figure key={i} className="cs-figure">
+      <Reveal as="figure" key={i} className="cs-figure">
         <video src={block.src} poster={block.poster} aria-label={block.label} controls playsInline preload="metadata" />
         {block.caption && <figcaption>{block.caption}</figcaption>}
-      </figure>
+      </Reveal>
     );
   }
   return (
-    <section key={i} className="cs-section">
+    <Reveal as="section" key={i} className="cs-section">
       <h2>{block.heading}</h2>
       <div className="cs-body">
         {block.type === "text" && block.body.map((p) => <p key={p}>{p}</p>)}
@@ -42,7 +43,7 @@ function renderBlock(block: Block, i: number) {
           </dl>
         )}
       </div>
-    </section>
+    </Reveal>
   );
 }
 
@@ -60,11 +61,14 @@ export default function CaseStudy() {
 
   return (
     <article>
+      <ScrollProgress />
       <header className="cs-header">
-        <Link to="/work" className="back">← All work</Link>
+        <ArrowLink to="/work" tone="muted" back className="back">All work</ArrowLink>
         <div className="cs-title">
           <p className="meta">{study.project} · {study.company} · {study.period}</p>
-          <h1 className="display">{study.title}</h1>
+          <h1 className="display">
+            <SplitReveal text={study.title} stagger={40} />
+          </h1>
         </div>
         <p className="lede">{study.summary}</p>
         <dl className="cs-facts">
@@ -88,7 +92,9 @@ export default function CaseStudy() {
       {next !== study && (
         <nav className="cs-next" aria-label="Next case study">
           <span className="meta">Next case study</span>
-          <Link to={`/work/${next.slug}`}>{next.title} →</Link>
+          <Link to={`/work/${next.slug}`} className="cs-next-link">
+            {next.title} <span className="arrow" aria-hidden="true">→</span>
+          </Link>
         </nav>
       )}
 

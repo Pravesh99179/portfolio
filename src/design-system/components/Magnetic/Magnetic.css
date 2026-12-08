@@ -1,0 +1,11 @@
+.ds-magnetic {
+  display: inline-block;
+  transform: translate(var(--mx, 0px), var(--my, 0px));
+  /* Spring back when the pointer leaves; track the pointer closely while it is over. */
+  transition: transform var(--dur-slow) var(--ease-spring);
+}
+
+.ds-magnetic[data-pulling] {
+  transition-duration: var(--dur-fast);
+  transition-timing-function: var(--ease-out);
+}

@@ -1,0 +1,18 @@
+.ds-section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  font-size: 14px;
+}
+
+.ds-section-count {
+  margin-inline-start: 0.3em;
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  vertical-align: super;
+  line-height: 0;
+}

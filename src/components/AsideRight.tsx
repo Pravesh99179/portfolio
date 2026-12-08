@@ -1,13 +1,24 @@
+import { Badge, CopyButton } from "../design-system";
 import { profile } from "../content/site";
 
 export default function AsideRight() {
   return (
     <aside className="aside aside-right" aria-label="Profile">
       <div className="profile-top" data-photo={profile.photo ? "" : undefined}>
-        <p className="availability">
-          <span className="diamond" aria-hidden="true">◆</span> {profile.availability}
-        </p>
-        {profile.photo && <img className="portrait" src={profile.photo} alt={`Portrait of ${profile.name}`} />}
+        <Badge tone="live" className="availability">{profile.availability}</Badge>
+        {profile.photo && (
+          <div className="portrait-frame">
+            {profile.photoDark ? (
+              <>
+                {/* Only the one matching the theme is displayed; the other is display: none. */}
+                <img className="portrait" data-theme-art="light" src={profile.photo} alt={`Portrait of ${profile.name}`} />
+                <img className="portrait" data-theme-art="dark" src={profile.photoDark} alt={`Portrait of ${profile.name}`} />
+              </>
+            ) : (
+              <img className="portrait" src={profile.photo} alt={`Portrait of ${profile.name}`} />
+            )}
+          </div>
+        )}
         <dl className="profile-facts">
           <dt className="visually-hidden">Role</dt>
           <dd>{profile.title}</dd>
@@ -20,8 +31,14 @@ export default function AsideRight() {
         </dl>
       </div>
       <div className="profile-contact">
-        <a href={`mailto:${profile.email}`} className="profile-email">{profile.email}</a>
-        <p className="muted">© {new Date().getFullYear()} {profile.name}</p>
+        <div className="profile-email-row">
+          <a href={`mailto:${profile.email}`} className="profile-email">{profile.email}</a>
+          <CopyButton value={profile.email} label="Copy" />
+        </div>
+        <p className="muted">
+          © {new Date().getFullYear()} {profile.name}
+          <span className="grid-hint"> · Press <kbd>G</kbd> for the grid</span>
+        </p>
       </div>
     </aside>
   );

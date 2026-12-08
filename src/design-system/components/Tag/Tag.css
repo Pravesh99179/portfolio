@@ -1,0 +1,28 @@
+.ds-tag {
+  display: inline-block;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  font-size: 14px;
+  line-height: 20px;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur) var(--ease-spring);
+}
+
+.ds-tag:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px) rotate(-1.5deg);
+}
+
+.ds-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-tag:hover {
+    transform: none;
+  }
+}

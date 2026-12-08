@@ -1,0 +1,39 @@
+.ds-follow {
+  position: relative;
+  cursor: none;
+}
+
+.ds-follow a {
+  cursor: none;
+}
+
+.ds-follow-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ds-follow-pill > span {
+  display: block;
+  translate: -50% -50%;
+  scale: 0.4;
+  opacity: 0;
+  border-radius: var(--radius-pill);
+  background: var(--text);
+  color: var(--bg);
+  padding: 6px 12px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  transition:
+    scale var(--dur) var(--ease-spring),
+    opacity var(--dur-fast) var(--ease-out);
+}
+
+.ds-follow[data-active] .ds-follow-pill > span {
+  scale: 1;
+  opacity: 1;
+}

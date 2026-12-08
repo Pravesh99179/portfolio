@@ -1,7 +1,7 @@
-import { Link } from "react-router-dom";
 import Contact from "../components/Contact";
 import PageIntro from "../components/PageIntro";
 import { bio, experience, principles, skills, tools } from "../content/site";
+import { ArrowLink, Marquee, Reveal, TagList, pad } from "../design-system";
 
 const companies = [...new Set(experience.map((r) => r.company))];
 
@@ -22,27 +22,26 @@ export default function About() {
         </div>
         <div className="about-skills">
           <h2 className="subhead-plain">Specialties</h2>
-          <ul>
-            {skills.map((s) => <li key={s}>{s}</li>)}
-          </ul>
+          <TagList items={skills} />
         </div>
       </section>
 
       <section className="about-strip" aria-label="Companies">
-        <ul>
-          {companies.map((c) => <li key={c}>{c}</li>)}
-        </ul>
+        <Marquee items={companies} duration={30} aria-label="Companies I have worked with" />
       </section>
 
       <section className="block" aria-labelledby="how-title">
         <h2 id="how-title" className="about-head">How I work</h2>
-        <ol className="about-numbered">
+        <ol className="principles about-numbered">
           {principles.map((p, i) => (
-            <li key={p.title}>
-              <h3>{i + 1}. {p.title}</h3>
-              <p>{p.body}</p>
-              <p className="principle-proof">{p.proof}</p>
-            </li>
+            <Reveal as="li" key={p.title} index={i}>
+              <span className="principle-index" aria-hidden="true">{pad(i + 1)}</span>
+              <div className="principle-body">
+                <h3>{p.title}</h3>
+                <p>{p.body}</p>
+                <p className="principle-proof">{p.proof}</p>
+              </div>
+            </Reveal>
           ))}
         </ol>
       </section>
@@ -50,11 +49,11 @@ export default function About() {
       <section className="block" aria-labelledby="tools-title">
         <h2 id="tools-title" className="about-head about-head-plain">Toolkit</h2>
         <ul className="tools">
-          {tools.map((t) => (
-            <li key={t.name}>
+          {tools.map((t, i) => (
+            <Reveal as="li" key={t.name} index={i}>
               <h3>{t.name}</h3>
               <p className="meta">{t.use}</p>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </section>
@@ -62,18 +61,18 @@ export default function About() {
       <section className="block" aria-labelledby="exp-title">
         <div className="about-head list-head">
           <h2 id="exp-title">Experience</h2>
-          <Link to="/experience" className="muted-link">Full experience <span aria-hidden="true">→</span></Link>
+          <ArrowLink to="/experience" tone="muted">Full experience</ArrowLink>
         </div>
         <ol className="about-roles">
-          {experience.map((r) => (
-            <li key={r.title + r.start}>
+          {experience.map((r, i) => (
+            <Reveal as="li" key={r.title + r.start} index={i}>
               <div className="role-head">
                 <h3>{r.title}</h3>
                 <p className="meta">{r.company}, {r.place}</p>
                 <p className="meta">{range(r.start, r.end)}</p>
               </div>
               <p className="about-role-summary">{r.highlights[0]}</p>
-            </li>
+            </Reveal>
           ))}
         </ol>
       </section>

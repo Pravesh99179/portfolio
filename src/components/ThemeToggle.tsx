@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
+import { flushSync } from "react-dom";
+import { IconButton } from "../design-system";
 
 type Theme = "light" | "dark";
 
@@ -17,8 +19,7 @@ export default function ThemeToggle() {
     return () => media.removeEventListener("change", onChange);
   }, []);
 
-  const toggle = () => {
-    const next: Theme = theme === "dark" ? "light" : "dark";
+  const apply = (next: Theme) => {
     document.documentElement.dataset.theme = next;
     try {
       localStorage.setItem("theme", next);
@@ -28,10 +29,31 @@ export default function ThemeToggle() {
     setTheme(next);
   };
 
+  // The new theme grows out of the button as a circle, where the browser supports view transitions.
+  const toggle = (e: MouseEvent<HTMLButtonElement>) => {
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduced) {
+      apply(next);
+      return;
+    }
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    const y = r.top + r.height / 2;
+    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    const transition = document.startViewTransition(() => flushSync(() => apply(next)));
+    transition.ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 600, easing: "cubic-bezier(0.65, 0, 0.35, 1)", pseudoElement: "::view-transition-new(root)" },
+      );
+    });
+  };
+
   const label = theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
 
   return (
-    <button type="button" className="theme-toggle" onClick={toggle} aria-label={label} title={label}>
+    <IconButton label={label} onClick={toggle}>
       {theme === "dark" ? (
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
           <circle cx="8" cy="8" r="3" />
@@ -42,6 +64,6 @@ export default function ThemeToggle() {
           <path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7Z" />
         </svg>
       )}
-    </button>
+    </IconButton>
   );
 }

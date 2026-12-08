@@ -1,0 +1,57 @@
+.ds-field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.ds-field-label {
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.ds-field-control {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--border-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  padding: var(--space-2) 0;
+  font: inherit;
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  resize: vertical;
+  /* The underline fills with the text color from the left on focus. */
+  background-image: linear-gradient(var(--text), var(--text));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 1px;
+  transition: background-size var(--dur-slow) var(--ease-out);
+}
+
+.ds-field-control::placeholder {
+  color: var(--text-2);
+  opacity: 0.6;
+}
+
+.ds-field-control:focus {
+  outline: none;
+  background-size: 100% 1px;
+}
+
+.ds-field-control:focus-visible {
+  outline: none;
+}
+
+.ds-field-hint {
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-field-control {
+    transition: none;
+  }
+}

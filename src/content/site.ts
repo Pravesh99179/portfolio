@@ -8,7 +8,9 @@ export const profile = {
   timeZone: "Asia/Kolkata",
   since: "2021",
   availability: "Open to senior design and PM roles",
-  photo: "/me.jpg" as string | undefined,
+  photo: "/me.png" as string | undefined,
+  // Optional dark-theme version of the portrait; falls back to `photo`.
+  photoDark: "/me-dark.png" as string | undefined,
   email: "agrawalpravesh2018@gmail.com",
   links: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/pravesh-ag" },

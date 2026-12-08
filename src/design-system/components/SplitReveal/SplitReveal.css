@@ -1,0 +1,31 @@
+.ds-split-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* Room for descenders inside the mask. */
+  padding-block-end: 0.08em;
+  margin-block-end: -0.08em;
+}
+
+.ds-split-word {
+  display: inline-block;
+  transform: translateY(105%);
+  opacity: 0;
+  transition:
+    transform var(--dur-reveal) var(--ease-out),
+    opacity var(--dur-reveal) var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+
+.ds-split[data-in] .ds-split-word {
+  transform: none;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-split-word {
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+}

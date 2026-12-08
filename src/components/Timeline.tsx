@@ -1,3 +1,6 @@
+import { useRef, type CSSProperties } from "react";
+import { useInView } from "../design-system";
+
 export type TimelineRow = {
   label: string;
   sublabel?: string;
@@ -32,9 +35,11 @@ export default function Timeline({ rows, caption }: { rows: TimelineRow[]; capti
   const lastYear = Math.floor(nowMonths / 12);
   const years = Array.from({ length: lastYear - firstYear + 1 }, (_, i) => firstYear + i);
   const pct = (m: number) => `${((m - start) / span) * 100}%`;
+  const ref = useRef<HTMLElement>(null);
+  const inView = useInView(ref);
 
   return (
-    <figure className="timeline">
+    <figure ref={ref} className="timeline" data-in={inView || undefined}>
       <div className="timeline-row timeline-axis" aria-hidden="true">
         <span />
         <span className="timeline-plot">
@@ -45,8 +50,13 @@ export default function Timeline({ rows, caption }: { rows: TimelineRow[]; capti
         <span />
       </div>
       <ol className="timeline-list">
-        {rows.map((r) => (
-          <li key={r.label + r.start} className="timeline-row" data-primary={r.primary || undefined}>
+        {rows.map((r, i) => (
+          <li
+            key={r.label + r.start}
+            className="timeline-row"
+            data-primary={r.primary || undefined}
+            style={{ "--i": i } as CSSProperties}
+          >
             <span className="timeline-label">
               <span className="timeline-company">{r.label}</span>
               {r.sublabel && <span className="timeline-title">{r.sublabel}</span>}
