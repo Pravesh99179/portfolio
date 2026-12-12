@@ -35,6 +35,8 @@ src/
     Sequence.tsx            Vertical step list used in case studies
     ThemeToggle.tsx         Light/dark switch with a circular view-transition reveal
     Clock.tsx               Live Delhi time in the top bar
+    iso/                    Isometric illustration kit (from the `anatomy` skill): iso-kit.ts (camera, solids, SVG strings) and iso.css (tokens; dark by default, light via the site theme)
+    figures/                Illustrated case-study covers. index.tsx maps a case-study slug to a lazy figure; CoverArt.tsx renders it (book plate page, work rows); CoverStage.tsx is the shared stage (idle tour, hover scrub, reduced motion); draw.ts holds shared geometry helpers. One folder per figure with spec.ts (geometry and state) and Figure.tsx: galleries/, profile/, cull/, landing/, payments/, contrast/
   content/
     site.ts                 Profile, principles, bio, skills, roles, education, tools
     caseStudies.ts          Case studies as typed data (blocks render the case study page)

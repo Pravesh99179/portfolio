@@ -1,0 +1,39 @@
+/* Aftershoot Galleries cover figure. Tokens and shading come from components/iso/iso.css,
+   which follows the site theme; this file only sizes and positions the figure. */
+.gal {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.gal .gal-svg {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.gal-hud {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  left: 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--anatomy-muted);
+  font-family: var(--anatomy-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.gal-hud b {
+  color: var(--anatomy-strong);
+  font-weight: inherit;
+}

@@ -948,7 +948,7 @@ dd {
 .row {
   position: relative;
   display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto auto;
   column-gap: var(--space-4);
   row-gap: var(--space-1);
   border-bottom: 1px solid var(--border);
@@ -996,8 +996,24 @@ dd {
 }
 
 .row-summary {
-  grid-column: 2 / -1;
+  grid-column: 2 / 4;
   color: var(--text-2);
+}
+
+/* Small live cover at the end of a row; its readout is too small to read at this size. */
+.row-thumb {
+  grid-row: 1 / span 2;
+  grid-column: 4;
+  width: 8.5rem;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--paper-inset);
+}
+
+.row-thumb .cover-hud {
+  display: none;
 }
 
 /* Principles: big numbered rows. */
@@ -1904,5 +1920,22 @@ code {
 
   .timeline-bar {
     top: 1px;
+  }
+}
+
+@media (max-width: 560px) {
+  .row {
+    grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  }
+
+  .row-summary {
+    grid-column: 2 / -1;
+  }
+
+  .row-thumb {
+    grid-column: 2 / -1;
+    grid-row: auto;
+    width: 100%;
+    margin-block-start: var(--space-2);
   }
 }

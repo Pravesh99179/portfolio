@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Button, FlipBook, Reveal, SectionHeader, pad } from "../design-system";
 import { featured, moreWork, type CaseStudy } from "../content/caseStudies";
 import { profile, workBook } from "../content/site";
+import CoverArt, { hasCover } from "./figures/CoverArt";
 
 const shortYear = (period: string) => {
   const y = period.match(/\d{4}/)?.[0];
@@ -117,7 +118,9 @@ function Intro({ study, index }: { study: CaseStudy; index: number }) {
         <span>{shortYear(study.period)}</span>
       </p>
       <div className="book-plate" aria-hidden="true">
-        {study.cover ? (
+        {hasCover(study.slug) ? (
+          <CoverArt slug={study.slug} />
+        ) : study.cover ? (
           <img src={study.cover} alt="" loading="lazy" decoding="async" draggable={false} />
         ) : (
           <span className="book-plate-type">
@@ -219,6 +222,11 @@ export function MoreWork() {
           <span className="row-title">{c.title}</span>
           <span className="row-meta">{c.company} · {shortYear(c.period)}</span>
           <span className="row-summary">{c.summary}</span>
+          {hasCover(c.slug) && (
+            <span className="row-thumb" aria-hidden="true">
+              <CoverArt slug={c.slug} />
+            </span>
+          )}
         </Reveal>
       ))}
     </ul>

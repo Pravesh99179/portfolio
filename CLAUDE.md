@@ -55,6 +55,10 @@ Docs are part of the change, not a follow-up. In the same change as the code:
 
 Before finishing, re-read the diff and check each row of this table against it.
 
+## Illustrated covers
+
+Case-study covers can be live isometric figures made with the `anatomy` skill (`.claude/skills/anatomy`, installed with `npx skills add https://github.com/wheresryan22/anatomy --skill anatomy`). Keep each figure in `src/components/figures/<name>/` (geometry, model, `Figure.tsx`), register it by slug in `src/components/figures/index.tsx`, and use only the kit in `src/components/iso/`. Both themes come from `iso.css`; do not hard-code colors in a figure.
+
 ## Content
 
 - Edit copy in `src/content/site.ts` and `src/content/caseStudies.ts`, not in components.
