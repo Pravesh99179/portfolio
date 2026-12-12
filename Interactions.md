@@ -32,7 +32,7 @@ All timings come from the motion tokens in `src/design-system/foundations/tokens
 | `Magnetic` | Content leans toward the pointer (strength × offset) and springs back on leave. | Closing CTA arrow | Off |
 | `CursorFollower` | A pill trails the pointer over an area with a 0.2 lerp per frame, and scales in with a spring. | `/system` specimen (not used on the site pages now) | Follows without lag; off on touch |
 | `ScrollProgress` | A 2px bar that fills with page scroll. Uses CSS `animation-timeline: scroll()` with a JS fallback. | Case study pages | Still works (it reports position, it isn't decoration) |
-| `FlipBook` | Leaves turn around the spine with `rotateY` (`--dur-reveal`, `--ease-in-out`). Turn with the arrow buttons, ← → keys, a click on a page edge, or by dragging/swiping a page: the leaf follows the pointer and completes past 30% of a page, otherwise falls back. Hovering an edge with a mouse lifts the page 16° (`--dur-slow`). Turning several leaves at once staggers them 2 × `--stagger` apart. Closed, the cover is centered and slides over as the book opens; the cover nudges open once (26°) when first scrolled into view. A drag never opens the link under it. | Selected work on Home and Work (`WorkList.tsx`), `/system` | Pages switch instantly; no hint or lift. Dragging still works since it is direct manipulation |
+| `FlipBook` | Leaves turn around the spine with `rotateY` (`--dur-reveal`, `--ease-in-out`). Turn with the arrow buttons, ← → keys, a click on a page edge, or by dragging/swiping a page: the leaf follows the pointer and completes past 30% of a page, otherwise falls back. Hovering an edge with a mouse lifts the page 16° (`--dur-slow`). Turning several leaves at once staggers them 2 × `--stagger` apart. Closed, the cover is centered and slides over as the book opens; the cover nudges open once (26°) when first scrolled into view. A drag never opens the link under it. With `scroll` (on for Selected work), the book and its controls pin under the top bar (`position: sticky`) and each 60svh of page scroll turns one spread; turning by hand jumps the scroll to that spread (smoothly if the book is not pinned yet) so scroll and book stay in step. | Selected work on Home and Work (`WorkList.tsx`), `/system` | Pages switch instantly; no hint or lift. Dragging still works since it is direct manipulation |
 
 ## Atom-level micro-interactions
 
@@ -41,7 +41,8 @@ All timings come from the motion tokens in `src/design-system/foundations/tokens
 | Arrow nudge | `Button iconEnd`, `ArrowLink` | Arrow moves 3px in its direction (↗ moves diagonally, ← moves left) with `--ease-spring` |
 | Underline draw | `ArrowLink` | The underline grows from the left via `background-size` |
 | Press | `Button` | `scale(0.97)` on `:active` |
-| Icon spin | `IconButton` | -20° on hover, -90° on press |
+| Icon spin | `IconButton` | -20° on hover, -90° on press. Off with `spin={false}` |
+| Menu row | `ArrowLink size="lg"` | 2px underline draws in on hover and stays on the current page; the → slides 6px and darkens on hover or press |
 | Tag lift | `Tag` | 2px up and -1.5° tilt on hover |
 | Field underline fill | `Input`, `Textarea` | The bottom border fills with `--text` from the left on focus |
 | Live dot | `Badge tone="live"` | The dot pulses outward every 2s |
@@ -52,12 +53,13 @@ All timings come from the motion tokens in `src/design-system/foundations/tokens
 | Interaction | File | Detail |
 | --- | --- | --- |
 | Sliding nav pill | `components/Header.tsx`, `.nav-pill` | One pill sits under the current page and slides to hovered or focused links, then returns on leave. Positions are written to CSS variables (`--pill-x/y/w/h`). |
+| Phone menu | `components/Header.tsx`, `.menu-toggle`, `.mobile-menu` | 560px and below, the nav is replaced by a hamburger. Its two lines rotate into an X (`--dur`) and a full-screen panel fades in under the top bar (`--dur`); the big links rise 16px and fade in one `--stagger` apart (`--dur-slow`). Closes on link tap, Escape (focus returns to the toggle), route change or widening past 560px; page scroll is locked while open. Reduced motion: no line morph transition or rise, only the panel fade. |
 | Theme reveal | `components/ThemeToggle.tsx` | The new theme grows as a circle from the toggle, using the View Transitions API and a `clip-path` animation (600ms). Falls back to an instant switch. |
 | Page enter | `App.tsx`, `.page-enter` | The main column fades and rises 12px on every route change (keyed by path). |
-| Grid overlay | `components/GridOverlay.tsx` | Press **G** to show the three-column layout and a 12-column grid in the main column, with columns dropping in 30ms apart and a toast. Ignored while typing or with modifier keys. |
+| Grid overlay | `components/GridOverlay.tsx` | Press **G** to show the two-column layout and a 12-column grid in the main column, with columns dropping in 30ms apart and a toast. Ignored while typing or with modifier keys. |
 | Wave | `AsideLeft.tsx`, `.hello .wave` | The "!" in "Hello!" wiggles once on load and again on hover. |
 | Focus list slide | `AsideLeft.tsx`, `.focus-mark` | Hovering a focus area reveals a spinning ◆ that pushes the text right. |
-| Portrait tilt | `AsideRight.tsx`, `.portrait-frame` | On hover the frame rotates 2.5°, rounds its corners and the photo zooms slightly. |
+| Portrait tilt | `AsideLeft.tsx`, `.portrait-frame` | On hover the frame rotates 2.5°, rounds its corners and the photo zooms slightly. |
 | Book page hovers | `WorkList.tsx`, `.book-*` in `styles.css` | Pages themselves are not links: each study's "View in detail" and the last page's "Get in touch" are `Button`s with the usual arrow nudge and press. Contents rows slide 4px. The cover's "Open →" arrow nudges 3px. A drag that starts on a button still turns the page and doesn't follow the link. |
 | Book position memory | `WorkList.tsx` | The open spread is kept in `sessionStorage`, so returning from a case study reopens the same page. |
 | Row sweep | `WorkList.tsx`, `.row::before` | A `--bg-2` fill sweeps in from the left and the index number nudges right. |
@@ -70,7 +72,7 @@ All timings come from the motion tokens in `src/design-system/foundations/tokens
 These patterns were adapted from the Framer reference sites:
 
 - Letter-roll hover and infinite marquee: Loop agency template.
-- Availability pill, count-up stats and the live clock: Kima and Owen.
+- Count-up stats and the live clock: Kima and Owen.
 - Grid overlay on **G**, scroll progress and the numbered index: Bellatrix.
 - Numbered work lists with hover states, the cursor-following label, magnetic CTA and stacked statement typography: TD Alexfolio, Portavia, Mara Ellis.
 

@@ -8,6 +8,7 @@
   background: transparent;
   color: var(--text-2);
   padding: 0;
+  text-decoration: none;
   cursor: pointer;
   transition:
     color var(--dur-fast) var(--ease-out),
@@ -37,6 +38,11 @@
 
 .ds-icon-button:active svg {
   transform: rotate(-90deg) scale(0.85);
+}
+
+.ds-icon-button--still:hover svg,
+.ds-icon-button--still:active svg {
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

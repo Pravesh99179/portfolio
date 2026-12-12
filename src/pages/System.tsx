@@ -83,10 +83,21 @@ export default function SystemPage() {
           <Button size="sm">Small</Button>
           <Button size="lg" iconEnd="→">Large</Button>
         </Specimen>
-        <Specimen name="IconButton">
+        <Specimen name="IconButton" note="spin · still · link (href)">
+          <IconButton label="Still" spin={false}>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+              <path d="M2.5 5.5h11M2.5 10.5h11" />
+            </svg>
+          </IconButton>
           <IconButton label="Example">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
               <path d="M8 3v10M3 8h10" />
+            </svg>
+          </IconButton>
+          <IconButton href="mailto:hello@example.com" label="Link" spin={false}>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="1.75" y="3.5" width="12.5" height="9" rx="1.5" />
+              <path d="m2.5 4.5 5.5 4 5.5-4" />
             </svg>
           </IconButton>
         </Specimen>
@@ -94,6 +105,12 @@ export default function SystemPage() {
           <ArrowLink to="/work">Internal</ArrowLink>
           <ArrowLink href="https://example.com">External</ArrowLink>
           <ArrowLink to="/" back tone="muted">Back</ArrowLink>
+        </Specimen>
+        <Specimen name="ArrowLink size=lg" note="full-width menu row · current">
+          <div className="specimen-col">
+            <ArrowLink size="lg" to="/system" current>Current</ArrowLink>
+            <ArrowLink size="lg" to="/work">Work</ArrowLink>
+          </div>
         </Specimen>
         <Specimen name="Input · Textarea">
           <div className="specimen-col">
@@ -139,6 +156,17 @@ export default function SystemPage() {
         <Specimen name="FlipBook" note="drag, click an edge, or use the arrows">
           <FlipBook
             label="Specimen book"
+            cover={<span className="specimen-page">Cover</span>}
+            pages={["Inside cover", "Page 1", "Page 2", "Page 3", "Page 4", "Back page"].map((t) => (
+              <div key={t} className="specimen-page">{t}</div>
+            ))}
+          />
+        </Specimen>
+        <Specimen name="FlipBook scroll" note="scroll the page: the book pins and turns; the arrows still work">
+          <FlipBook
+            label="Specimen scroll book"
+            scroll
+            className="specimen-book"
             cover={<span className="specimen-page">Cover</span>}
             pages={["Inside cover", "Page 1", "Page 2", "Page 3", "Page 4", "Back page"].map((t) => (
               <div key={t} className="specimen-page">{t}</div>

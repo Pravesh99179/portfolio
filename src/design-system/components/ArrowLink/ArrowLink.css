@@ -42,8 +42,41 @@
   transform: translateX(-3px);
 }
 
+/* Large: a full-width menu row. The arrow sits at the far end and slides further on hover. */
+.ds-arrow-link--lg {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  font-size: 2.5rem;
+  font-weight: var(--weight-heading);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.ds-arrow-link--lg .ds-arrow-link-text {
+  background-size: 0 2px;
+}
+
+.ds-arrow-link--lg:hover .ds-arrow-link-text,
+.ds-arrow-link--lg[aria-current="page"] .ds-arrow-link-text {
+  background-size: 100% 2px;
+}
+
+.ds-arrow-link--lg .ds-arrow-link-icon {
+  font-size: 0.7em;
+  color: var(--text-2);
+}
+
+.ds-arrow-link--lg:hover .ds-arrow-link-icon,
+.ds-arrow-link--lg:active .ds-arrow-link-icon {
+  color: var(--text);
+  transform: translateX(6px);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .ds-arrow-link:hover .ds-arrow-link-icon {
+  .ds-arrow-link:hover .ds-arrow-link-icon,
+  .ds-arrow-link--lg:active .ds-arrow-link-icon {
     transform: none;
   }
 }

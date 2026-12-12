@@ -26,7 +26,6 @@ export default function GridOverlay() {
         <span className="grid-overlay-main">
           {Array.from({ length: 12 }, (_, i) => <span key={i} style={{ transitionDelay: `${i * 30}ms` }} />)}
         </span>
-        <span />
       </div>
       <p className="grid-toast" data-on={on || undefined} role="status">
         {on ? "Grid on. Press G to hide it." : ""}

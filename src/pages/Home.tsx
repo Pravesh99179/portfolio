@@ -5,9 +5,8 @@ import { featured, moreWork } from "../content/caseStudies";
 import { experience, focus, principles, profile, skills } from "../content/site";
 import { ArrowLink, CountUp, Marquee, Reveal, SectionHeader, SplitReveal, pad } from "../design-system";
 
-const lead = "A product designer who redesigns the workflow first.";
-const detail =
-  "I took Aftershoot Galleries from 0→1 as sole designer and de facto PM, turning photo delivery into a way for photographers to get paid.";
+const lead = "I design the workflow before the screens.";
+const detail = "0→1 products, end-to-end ownership, and design that pays for itself.";
 
 // Every number here is derived from the content files, so it stays true as they change.
 const stats = [

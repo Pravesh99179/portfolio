@@ -36,6 +36,11 @@ type Props = {
   describe?: (spread: number, last: number) => string;
   /** Short instruction under the book. Defaults differ for mouse and touch. */
   hint?: ReactNode;
+  /**
+   * Turn pages with the page scroll: the book pins in view while scrolling through it advances
+   * one spread per step. Arrows, keys, edges and drags still work and move the scroll to match.
+   */
+  scroll?: boolean;
   className?: string;
 };
 
@@ -65,9 +70,11 @@ export function FlipBook({
   onSpreadChange,
   describe,
   hint,
+  scroll = false,
   className,
 }: Props) {
   const root = useRef<HTMLDivElement>(null);
+  const pin = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const leafEls = useRef<(HTMLDivElement | null)[]>([]);
   const [inner, setInner] = useState(defaultSpread);
@@ -121,13 +128,81 @@ export function FlipBook({
     // Runs only when the book first comes into view.
   }, [inView]);
 
-  const go = (n: number) => {
-    const next = Math.min(Math.max(n, 0), last);
-    if (next === current) return;
+  const turn = (next: number) => {
     setHinted(false);
     setPeek(null);
     if (controlled == null) setInner(next);
     onSpreadChange?.(next);
+  };
+
+  // Scroll mode. The root is a tall track and the book is pinned inside it; how far the track has
+  // scrolled picks the spread. Turning a page by hand scrolls the track to that spread's step.
+  const scrollStep = useRef<number | null>(null);
+  const syncing = useRef<{ top: number; until: number } | null>(null);
+
+  const track = () => {
+    const el = root.current;
+    const p = pin.current;
+    if (!el || !p) return null;
+    const pinTop = parseFloat(getComputedStyle(p).top) || 0;
+    const rect = el.getBoundingClientRect();
+    const range = Math.max(el.offsetHeight - (window.innerHeight - pinTop), 1);
+    return { start: window.scrollY + rect.top - pinTop, range, scrolled: pinTop - rect.top };
+  };
+
+  const stepFromScroll = () => {
+    const t = track();
+    if (!t || last === 0) return 0;
+    return Math.round(Math.min(Math.max(t.scrolled / t.range, 0), 1) * last);
+  };
+
+  const latest = useRef({ last, current, turn });
+  latest.current = { last, current, turn };
+
+  useEffect(() => {
+    if (!scroll) {
+      scrollStep.current = null;
+      return;
+    }
+    scrollStep.current = stepFromScroll();
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const s = syncing.current;
+        if (s) {
+          if (Math.abs(window.scrollY - s.top) > 2 && performance.now() < s.until) return;
+          syncing.current = null;
+        }
+        const step = stepFromScroll();
+        if (step === scrollStep.current) return;
+        scrollStep.current = step;
+        const { current: now, turn: turnTo } = latest.current;
+        if (step !== now) turnTo(step);
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [scroll, last]);
+
+  const go = (n: number) => {
+    const next = Math.min(Math.max(n, 0), last);
+    if (next === current) return;
+    turn(next);
+    if (!scroll || last === 0) return;
+    const t = track();
+    if (!t) return;
+    scrollStep.current = next;
+    const top = Math.round(t.start + (next / last) * t.range);
+    // While the book is pinned the jump is invisible; from outside the track, glide into it.
+    const pinned = t.scrolled >= 0 && t.scrolled <= t.range;
+    syncing.current = { top, until: performance.now() + 1200 };
+    window.scrollTo({ top, behavior: pinned || reduced ? "instant" : "smooth" } as unknown as ScrollToOptions);
   };
 
   // Dragging: the leaf follows the pointer and completes or falls back on release.
@@ -223,6 +298,7 @@ export function FlipBook({
         ref={(el) => (leafEls.current[k] = el)}
         className="ds-book-leaf"
         data-flipped={flipped || undefined}
+        data-moving={isMoving || undefined}
         data-peek={peeking ? peek : undefined}
         data-hint={hinted && k === 0 ? "" : undefined}
         style={{ "--z": z, "--order": order } as CSSProperties}
@@ -257,62 +333,68 @@ export function FlipBook({
       ref={root}
       className={cx("ds-book", className)}
       data-mode={mode}
+      data-scroll={scroll || undefined}
+      style={scroll ? ({ "--steps": last } as CSSProperties) : undefined}
       role="region"
       aria-roledescription="book"
       aria-label={label}
       onKeyDown={onKeyDown}
     >
-      <div
-        ref={stage}
-        className="ds-book-stage"
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={() => endDrag(true)}
-        onPointerCancel={() => endDrag(false)}
-        onClickCapture={onClickCapture}
-        onDragStart={(e) => e.preventDefault()}
-      >
-        <div className="ds-book-spread" data-pos={position}>
-          <div className="ds-book-block ds-book-block--left" data-shown={(mode === "spread" && current > 0) || undefined} />
-          <div className="ds-book-block ds-book-block--right" data-shown={current < leafCount || hasBase || undefined} />
-          {base != null && (
-            <div className="ds-book-face ds-book-face--base" {...inert(current !== leafCount)}>
-              {base}
-            </div>
-          )}
-          {leaves}
-          {current > 0 && (
-            <span
-              className="ds-book-edge ds-book-edge--prev"
-              aria-hidden="true"
-              onClick={() => go(current - 1)}
-              onPointerEnter={peekOn("prev")}
-              onPointerLeave={peekOff}
-            />
-          )}
-          {current < last && (
-            <span
-              className="ds-book-edge ds-book-edge--next"
-              aria-hidden="true"
-              onClick={() => go(current + 1)}
-              onPointerEnter={peekOn("next")}
-              onPointerLeave={peekOff}
-            />
-          )}
+      <div ref={pin} className="ds-book-pin">
+        <div
+          ref={stage}
+          className="ds-book-stage"
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={() => endDrag(true)}
+          onPointerCancel={() => endDrag(false)}
+          onClickCapture={onClickCapture}
+          onDragStart={(e) => e.preventDefault()}
+        >
+          <div className="ds-book-spread" data-pos={position}>
+            <div className="ds-book-block ds-book-block--left" data-shown={(mode === "spread" && current > 0) || undefined} />
+            <div className="ds-book-block ds-book-block--right" data-shown={current < leafCount || hasBase || undefined} />
+            {base != null && (
+              <div className="ds-book-face ds-book-face--base" {...inert(current !== leafCount)}>
+                {base}
+              </div>
+            )}
+            {leaves}
+            {current > 0 && (
+              <span
+                className="ds-book-edge ds-book-edge--prev"
+                aria-hidden="true"
+                onClick={() => go(current - 1)}
+                onPointerEnter={peekOn("prev")}
+                onPointerLeave={peekOff}
+              />
+            )}
+            {current < last && (
+              <span
+                className="ds-book-edge ds-book-edge--next"
+                aria-hidden="true"
+                onClick={() => go(current + 1)}
+                onPointerEnter={peekOn("next")}
+                onPointerLeave={peekOff}
+              />
+            )}
+          </div>
         </div>
-      </div>
 
-      <div className="ds-book-controls">
-        <IconButton label="Previous page" onClick={() => go(current - 1)} disabled={current === 0}>
-          ←
-        </IconButton>
-        <span className="ds-book-status" aria-live="polite">
-          {status}
-        </span>
-        <IconButton label="Next page" onClick={() => go(current + 1)} disabled={current === last}>
-          →
-        </IconButton>
-        <span className="ds-book-hint">{hint ?? (fine ? "Drag a page, click its edge, or use ← →" : "Swipe to turn the page")}</span>
+        <div className="ds-book-controls">
+          <IconButton label="Previous page" onClick={() => go(current - 1)} disabled={current === 0}>
+            ←
+          </IconButton>
+          <span className="ds-book-status" aria-live="polite">
+            {status}
+          </span>
+          <IconButton label="Next page" onClick={() => go(current + 1)} disabled={current === last}>
+            →
+          </IconButton>
+          <span className="ds-book-hint">
+            {hint ?? (scroll ? (fine ? "Scroll, drag a page, or use ← →" : "Scroll or swipe to turn the page") : fine ? "Drag a page, click its edge, or use ← →" : "Swipe to turn the page")}
+          </span>
+        </div>
       </div>
     </div>
   );

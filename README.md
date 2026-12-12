@@ -28,7 +28,7 @@ Pages: `/` home, `/work`, `/work/<slug>`, `/experience`, `/about`, `/contact`, a
 
 ## Photo and covers
 
-- Portrait: `photo` (light theme, `public/me.png`) and `photoDark` (dark theme, `public/me-dark.png`) in `src/content/site.ts`. The visible one follows the theme through the `--show-on-light` and `--show-on-dark` tokens. Leave `photoDark` unset to use one image for both. It appears in the right column.
+- Portrait: `photo` (light theme, `public/me.png`) and `photoDark` (dark theme, `public/me-dark.png`) in `src/content/site.ts`. The visible one follows the theme through the `--show-on-light` and `--show-on-dark` tokens. Leave `photoDark` unset to use one image for both. It appears at the top of the left side panel.
 - Favicon: built from the portrait. `public/favicon.svg` embeds the light and dark art and switches with the browser theme; `favicon-32.png` (Safari) and `apple-touch-icon.png` (iOS home screen) use the dark art. Regenerate all three if the portrait changes.
 - Book plate images: add `cover: "/work/<slug>/cover.webp"` to a case study and it fills the picture panel at the top of the study's right-hand page (a wide crop works best). Without one, the panel shows the study number on graph paper.
 

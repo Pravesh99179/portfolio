@@ -32,8 +32,8 @@ Dark values are set twice, under `@media (prefers-color-scheme: dark)` (guarded 
 | Component | Use it for | Key props |
 | --- | --- | --- |
 | `Button` | Every button and button-styled link | `variant` primary / secondary / ghost · `size` sm / md / lg · `iconEnd` · `roll` · and one of `to` (route), `href` (anchor), or neither (`<button>`) |
-| `IconButton` | Icon-only actions (theme toggle, book arrows) | `label` (required, becomes aria-label and title) · `disabled` fades it to 40% |
-| `ArrowLink` | Inline text links with an arrow | `to` or `href` (external gets ↗ and a new tab) · `tone` default / muted · `back` |
+| `IconButton` | Icon-only actions (theme toggle, book arrows) and icon links (side panel LinkedIn, Behance, email) | `label` (required, becomes aria-label and title) · `href` renders an `<a>` instead of a `<button>`; http(s) links open in a new tab · `disabled` fades it to 40% · `spin={false}` stops the hover/press spin, for icons that animate themselves (menu toggle) · forwards `ref` |
+| `ArrowLink` | Inline text links with an arrow | `to` or `href` (external gets ↗ and a new tab) · `tone` default / muted · `back` · `size` md / lg (lg is a full-width row in large type with the arrow at the far end, used in the phone menu) · `current` sets `aria-current="page"` · `onClick` |
 | `Input`, `Textarea` | Form fields | `label` (required) · `hint` · all native input props |
 | `Badge` | Non-interactive status pills | `tone` neutral / live (pulsing dot) |
 | `Tag`, `TagList` | Skills, tools, categories | `TagList items={string[]}` |
@@ -58,11 +58,13 @@ A book whose pages turn in 3D. Two-page spreads when the book is 520px wide or m
 | `spread` · `onSpreadChange` | Controlled spread: 0 is the cover, 1 the first opening. Or pass `defaultSpread` |
 | `describe` | `(spread, last) => string` for the status between the arrows |
 | `hint` | Instruction under the book; defaults differ for mouse and touch |
+| `scroll` | Turn pages with the page scroll. The root becomes a tall track (one `--book-step`, default `60svh`, per turn) and the book and its controls pin inside it at `--book-pin-top` (default `0`; set it to a sticky header's height). Arrows, keys, edges and drags still turn pages and move the scroll to match |
 
-Every page face is an inline-size container named `page`, so page content can size type with `cqi` units. Hidden faces are `inert`, so only the visible pages take focus.
+Every page face is an inline-size container named `page`, so page content can size type with `cqi` units. Hidden faces are `inert`, so only the visible pages take focus. At rest, turned-away faces are also `visibility: hidden`, so snapshots (such as the theme's view transition) never show them mirrored.
 
 ```tsx
 <FlipBook label="Selected work" cover={<Cover />} pages={pages} spread={spread} onSpreadChange={setSpread} />
+<FlipBook label="Selected work" cover={<Cover />} pages={pages} scroll /> {/* turns with the page scroll */}
 ```
 
 ## Hooks and helpers

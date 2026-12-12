@@ -10,6 +10,35 @@
   margin-inline: auto;
 }
 
+/*
+ * Scroll mode: the root is a tall track and the pin sticks in view while it scrolls past, one
+ * --book-step of scroll per turn. Set --book-pin-top to the height of any sticky header.
+ */
+.ds-book[data-scroll] {
+  --book-room: calc(100svh - var(--book-pin-top, 0px));
+  height: calc(var(--book-room) + var(--steps, 0) * var(--book-step, 60svh));
+}
+
+.ds-book[data-scroll] .ds-book-pin {
+  position: sticky;
+  top: var(--book-pin-top, 0px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--book-room);
+  padding-block: var(--space-6);
+}
+
+/* Keep the pinned book and its controls inside the viewport. */
+.ds-book[data-scroll] .ds-book-stage {
+  max-width: calc((var(--book-room) - 160px) * 1.5);
+  margin-inline: auto;
+}
+
+.ds-book[data-scroll][data-mode="single"] .ds-book-stage {
+  max-width: min(420px, calc((var(--book-room) - 160px) * 0.75));
+}
+
 .ds-book-stage {
   position: relative;
   width: 100%;
@@ -151,6 +180,15 @@
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   container: page / inline-size;
+}
+
+/*
+ * At rest, a turned-away face is hidden outright as well as by backface-visibility. Snapshots such
+ * as the theme's view transition ignore backface-visibility and would show it mirrored.
+ */
+.ds-book-leaf:not([data-moving], [data-dragging])[data-flipped] > .ds-book-face--front,
+.ds-book-leaf:not([data-moving], [data-dragging], [data-flipped]) > .ds-book-face--back {
+  visibility: hidden;
 }
 
 .ds-book-face > * {

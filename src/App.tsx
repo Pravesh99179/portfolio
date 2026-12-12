@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import AsideLeft from "./components/AsideLeft";
-import AsideRight from "./components/AsideRight";
 import GridOverlay from "./components/GridOverlay";
 import Header from "./components/Header";
 import Home from "./pages/Home";
@@ -44,7 +43,6 @@ export default function App() {
             </Suspense>
           </div>
         </main>
-        <AsideRight />
       </div>
       <GridOverlay />
     </>

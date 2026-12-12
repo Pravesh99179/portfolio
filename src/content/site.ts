@@ -7,7 +7,6 @@ export const profile = {
   location: "Delhi, India",
   timeZone: "Asia/Kolkata",
   since: "2021",
-  availability: "Open to senior design and PM roles",
   photo: "/me.png" as string | undefined,
   // Optional dark-theme version of the portrait; falls back to `photo`.
   photoDark: "/me-dark.png" as string | undefined,

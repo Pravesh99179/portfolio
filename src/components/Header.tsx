@@ -1,6 +1,6 @@
-import { useCallback, useLayoutEffect, useRef } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { Button, RollText } from "../design-system";
+import { ArrowLink, Button, IconButton, RollText } from "../design-system";
 import { profile } from "../content/site";
 import Clock from "./Clock";
 import ThemeToggle from "./ThemeToggle";
@@ -16,6 +16,37 @@ const links = [
 export default function Header() {
   const nav = useRef<HTMLElement>(null);
   const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+
+  // Close the phone menu on navigation.
+  useEffect(() => setOpen(false), [pathname]);
+
+  // While open: lock page scroll, close on Escape, and close if the viewport grows past phone width.
+  useEffect(() => {
+    if (!open) return;
+    const top = header.current?.offsetHeight ?? 0;
+    menu.current?.style.setProperty("--menu-top", `${top}px`);
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggle.current?.focus();
+      }
+    };
+    const wide = window.matchMedia("(min-width: 561px)");
+    const onWide = () => wide.matches && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    wide.addEventListener("change", onWide);
+    menu.current?.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
+    };
+  }, [open]);
 
   // Slide the pill under a link. With no argument it returns to the current page's link.
   const moveTo = useCallback((el?: HTMLElement | null) => {
@@ -41,7 +72,8 @@ export default function Header() {
   }, [pathname, moveTo]);
 
   return (
-    <header className="topbar">
+    <>
+    <header ref={header} className="topbar" data-menu-open={open || undefined}>
       <div className="topbar-start">
         <Link to="/" className="identity">
           <span className="diamond" aria-hidden="true">◆</span> <RollText>{profile.name}</RollText>
@@ -67,8 +99,48 @@ export default function Header() {
         <div className="topbar-actions">
           <ThemeToggle />
           <Button size="sm" href={`mailto:${profile.email}`}>Email me</Button>
+          <IconButton
+            ref={toggle}
+            className="menu-toggle"
+            spin={false}
+            label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((o) => !o)}
+          >
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+              <path className="menu-toggle-top" d="M2.5 5.5h11" />
+              <path className="menu-toggle-bottom" d="M2.5 10.5h11" />
+            </svg>
+          </IconButton>
         </div>
       </div>
     </header>
+    <div
+      ref={menu}
+      id="mobile-menu"
+      className="mobile-menu"
+      data-open={open || undefined}
+      aria-hidden={!open}
+      {...(open ? {} : { inert: "" })}
+    >
+      <nav aria-label="Menu">
+        <ul className="mobile-menu-list">
+          {links.map((l, i) => (
+            <li key={l.to} style={{ "--i": i } as CSSProperties}>
+              <ArrowLink
+                size="lg"
+                to={l.to}
+                current={l.to === "/" ? pathname === "/" : pathname.startsWith(l.to)}
+                onClick={() => setOpen(false)}
+              >
+                {l.label}
+              </ArrowLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+    </>
   );
 }

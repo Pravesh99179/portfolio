@@ -203,6 +203,7 @@ export function FeaturedWork() {
         spread={spread}
         onSpreadChange={change}
         describe={describe}
+        scroll
         className="work-book"
       />
     </Reveal>

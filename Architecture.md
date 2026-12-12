@@ -16,7 +16,7 @@ How the portfolio is built and where things live. Keep this file current: see "K
 index.html                  Shell, meta tags, and the inline script that restores the saved theme before paint
 src/
   main.tsx                  Entry: font, design system (tokens first), site CSS, router
-  App.tsx                   Layout shell: Header, three columns, routes, GridOverlay
+  App.tsx                   Layout shell: Header, side panel + main column, routes, GridOverlay
   styles.css                Site-level CSS: layout, page sections, responsive rules
   design-system/            Single source of truth for atomic UI and motion (see DesignSystem.md)
     index.ts                The only import path pages use: import { Button } from "../design-system"
@@ -25,9 +25,8 @@ src/
     hooks/                  useInView, useReducedMotion, useFinePointer
     utils.ts                cx(), pad()
   components/               Site components that compose design-system parts with site content
-    Header.tsx              Nav with sliding pill, letter-roll labels, theme toggle, email button
-    AsideLeft.tsx           Greeting, social links, focus areas
-    AsideRight.tsx          Availability badge, portrait, facts, email with copy, grid hint
+    Header.tsx              Nav with sliding pill, letter-roll labels, theme toggle, email button; phone hamburger menu
+    AsideLeft.tsx           Side panel: portrait, greeting, icon links (LinkedIn, Behance, email), focus areas, © and grid hint
     WorkList.tsx            FeaturedWork (selected work as a FlipBook), MoreWork rows, WorkHeading
     Contact.tsx             Closing "Let's talk" link used at the end of pages
     GridOverlay.tsx         Press G to show the layout grid
@@ -58,9 +57,9 @@ public/                     Static files: portrait (me.png light, me-dark.png da
 
 ## Layout
 
-- Desktop (above 1100px): a sticky top bar over three columns in a `22fr / 56fr / 22fr` grid, with the side columns never narrower than 320px. The side columns (`.aside`) are sticky and fill the viewport; only the middle column (`.main`) scrolls.
-- 1100px and below: the columns stack. The left intro shows only on Home, then the page, then the profile. The clock hides and the nav moves to a second row.
-- 560px and below: fact grids go to one column and the timeline switches to stacked bars.
+- Desktop (above 1100px): a sticky top bar over two columns in a `22fr / 78fr` grid, with the side panel never narrower than 320px. The side panel (`.aside`) is sticky and fills the viewport; only the main column (`.main`) scrolls. On every page the main column has a 40px side margin (`--page-x`) and a 60px top and bottom margin (`--page-y`), set in `styles.css`; full-bleed parts (ticker, row hover, About marquee) cancel `--page-x`. At 1100px and below, `--page-x` drops to 16px. The top bar keeps the identity over the side panel and puts the nav and actions over the main column.
+- 1100px and below: the columns stack. The side panel shows only on Home, above the page. The clock hides and the nav moves to a second row.
+- 560px and below: the nav row is replaced by a hamburger that opens a full-screen menu (`.mobile-menu`), fact grids go to one column and the timeline switches to stacked bars.
 - `App.tsx` wraps the routes in `<div key={pathname} className="page-enter">`, so every route change replays the page-enter animation. It also scrolls to the top on route change.
 
 ## Data flow

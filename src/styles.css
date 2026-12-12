@@ -67,11 +67,14 @@ img {
   scroll-margin-top: var(--space-8);
 }
 
-/* Layout: a fixed top bar over three columns. The side columns stay pinned while the middle scrolls. */
+/* Layout: a fixed top bar over two columns. The side panel stays pinned while the main column scrolls. */
 
 :root {
   --topbar: 48px;
   --pad: 20px;
+  /* Page margins inside the main column on every page (desktop); full-bleed parts cancel --page-x. */
+  --page-x: 40px;
+  --page-y: 60px;
 }
 
 .skip-link {
@@ -95,7 +98,7 @@ img {
 .topbar,
 .layout {
   display: grid;
-  grid-template-columns: minmax(320px, 22fr) minmax(0, 56fr) minmax(320px, 22fr);
+  grid-template-columns: minmax(320px, 22fr) minmax(0, 78fr);
 }
 
 .topbar {
@@ -113,6 +116,22 @@ img {
 .topbar > * {
   min-width: 0;
   padding-inline: var(--pad);
+}
+
+/* Identity sits over the side panel; nav (left) and actions (right) share the main column. */
+.topbar > .nav,
+.topbar > .topbar-end {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* Both shrink to their content so the nav (positioned, so it paints on top) never covers the actions. */
+.topbar > .nav {
+  justify-self: start;
+}
+
+.topbar > .topbar-end {
+  justify-self: end;
 }
 
 .identity {
@@ -191,6 +210,101 @@ img {
   gap: var(--space-4);
 }
 
+/* Phone menu: a hamburger that morphs into an X, opening a full-screen list of big links. */
+
+.menu-toggle {
+  display: none;
+}
+
+.menu-toggle path {
+  transform-origin: 8px 8px;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.topbar[data-menu-open] .menu-toggle-top {
+  transform: translateY(2.5px) rotate(45deg);
+}
+
+.topbar[data-menu-open] .menu-toggle-bottom {
+  transform: translateY(-2.5px) rotate(-45deg);
+}
+
+.mobile-menu {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .topbar .nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-grid;
+  }
+
+  .topbar-actions {
+    gap: var(--space-2);
+  }
+
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 19;
+    display: block;
+    overflow-y: auto;
+    padding: calc(var(--menu-top, 56px) + var(--space-6)) 16px var(--space-12);
+    background: var(--bg);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--dur) var(--ease-out),
+      visibility 0s linear var(--dur);
+  }
+
+  .mobile-menu[data-open] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--dur) var(--ease-out);
+  }
+}
+
+.mobile-menu-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.mobile-menu-list li {
+  border-bottom: 1px solid var(--border);
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity var(--dur) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+}
+
+.mobile-menu-list a {
+  padding-block: var(--space-4);
+}
+
+.mobile-menu[data-open] .mobile-menu-list li {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle path,
+  .mobile-menu-list li {
+    transition: none;
+  }
+
+  .mobile-menu-list li {
+    transform: none;
+  }
+}
+
 .layout {
   align-items: start;
   min-height: calc(100dvh - var(--topbar));
@@ -204,21 +318,21 @@ img {
   min-width: 0;
   height: calc(100dvh - var(--topbar));
   overflow-y: auto;
-  padding: clamp(48px, 9vh, 96px) var(--pad) var(--pad);
+  padding: var(--pad);
 }
 
 .main {
   min-width: 0;
   min-height: calc(100dvh - var(--topbar));
-  border-inline: 1px solid var(--border);
-  padding: clamp(48px, 9vh, 96px) 16px var(--space-16);
+  border-inline-start: 1px solid var(--border);
+  padding: var(--page-y) var(--page-x);
 }
 
 .muted {
   color: var(--text-2);
 }
 
-/* Left column */
+/* Side panel: portrait, greeting, links, focus areas, contact */
 
 .hello {
   font-size: clamp(2.5rem, 4vw, 3.75rem);
@@ -228,16 +342,17 @@ img {
 }
 
 .aside-links {
-  display: grid;
+  display: flex;
   gap: var(--space-2);
-  margin-block: auto var(--space-12);
-  padding-block-start: var(--space-12);
+  margin-block: var(--space-6) var(--space-12);
   font-size: 14px;
   line-height: 20px;
 }
 
 .focus-list {
   display: grid;
+  /* Pushes the focus areas and contact line to the bottom of the panel. */
+  margin-block-start: auto;
   max-width: 22rem;
 }
 
@@ -294,33 +409,11 @@ img {
   border-bottom: 0;
 }
 
-/* Right column */
-
-.profile-top {
-  display: grid;
-  gap: var(--space-8);
-}
-
-.profile-top[data-photo] {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-}
-
-.profile-top[data-photo] .profile-facts {
-  grid-column: 1 / -1;
-  text-align: right;
-}
-
-.availability {
-  align-self: start;
-  align-items: baseline;
-  border-radius: var(--radius);
-}
-
-.availability .ds-badge-dot {
-  translate: 0 -1px;
-}
-
+/* The portrait takes the left half of the panel. */
 .portrait-frame {
+  flex: none;
+  width: 50%;
+  margin-block-end: var(--space-8);
   overflow: hidden;
   border-radius: var(--radius);
   transition:
@@ -352,38 +445,12 @@ img {
   transform: scale(1.06);
 }
 
-.profile-facts {
-  display: grid;
-  font-size: 15px;
-  line-height: 22px;
-}
-
 .profile-contact {
   display: grid;
   gap: var(--space-2);
-  margin-block-start: auto;
+  margin-block-start: var(--space-12);
   font-size: 13px;
   line-height: 18px;
-}
-
-.profile-email {
-  font-size: 17px;
-  line-height: 24px;
-  font-weight: var(--weight-medium);
-  letter-spacing: -0.01em;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-
-.profile-email:hover {
-  text-decoration: underline;
-}
-
-.profile-email-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2) var(--space-3);
 }
 
 kbd {
@@ -541,12 +608,18 @@ dd {
 
 .ticker {
   margin-block-start: var(--space-12);
-  margin-inline: -16px;
+  margin-inline: calc(-1 * var(--page-x));
   border-block: 1px solid var(--border);
   padding-block: var(--space-3);
   font-size: 15px;
   line-height: 22px;
   color: var(--text-2);
+}
+
+/* Scroll-mode books pin just under the sticky top bar. */
+.work-book,
+.specimen-book {
+  --book-pin-top: var(--topbar);
 }
 
 /* Selected work book: page content inside FlipBook. Sizes use cqi (1% of the page width). */
@@ -887,7 +960,7 @@ dd {
 .row::before {
   content: "";
   position: absolute;
-  inset: 0 -16px;
+  inset: 0 calc(-1 * var(--page-x));
   z-index: -1;
   background: var(--bg-2);
   transform: scaleX(0);
@@ -1238,7 +1311,7 @@ dd {
 }
 
 .about-strip .ds-marquee {
-  margin-inline: -16px;
+  margin-inline: calc(-1 * var(--page-x));
   color: var(--text-2);
   font-size: 1.125rem;
   line-height: 24px;
@@ -1551,7 +1624,7 @@ dd {
   inset: 0;
   z-index: 50;
   display: grid;
-  grid-template-columns: minmax(320px, 22fr) minmax(0, 56fr) minmax(320px, 22fr);
+  grid-template-columns: minmax(320px, 22fr) minmax(0, 78fr);
   pointer-events: none;
   opacity: 0;
   transition: opacity var(--dur) var(--ease-out);
@@ -1569,7 +1642,7 @@ dd {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 8px;
-  padding-inline: 16px;
+  padding-inline: var(--page-x);
 }
 
 .grid-overlay-main > span {
@@ -1720,9 +1793,13 @@ code {
   color: var(--text-2);
 }
 
-/* Below desktop the columns stack: intro (home only), page, then profile. */
+/* Below desktop the columns stack: profile panel (home only), then the page. */
 
 @media (max-width: 1100px) {
+  :root {
+    --page-x: 16px;
+  }
+
   .topbar {
     height: auto;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -1734,7 +1811,7 @@ code {
     padding-inline: 16px;
   }
 
-  .topbar-end {
+  .topbar > .topbar-end {
     grid-column: 2;
     grid-row: 1;
   }
@@ -1743,7 +1820,7 @@ code {
     display: none;
   }
 
-  .nav {
+  .topbar > .nav {
     grid-column: 1 / -1;
     grid-row: 2;
   }
@@ -1772,26 +1849,19 @@ code {
   .aside-links {
     margin-block: var(--space-6) var(--space-6);
     padding-block-start: 0;
-    display: flex;
-    gap: var(--space-4);
   }
 
   .main {
     border-inline: 0;
-    padding: var(--space-12) 16px var(--space-12);
+    padding: var(--space-12) var(--page-x);
+  }
+
+  .portrait-frame {
+    max-width: 11rem;
   }
 
   .layout[data-home] .main {
     padding-block-start: var(--space-8);
-  }
-
-  .aside-right {
-    border-top: 1px solid var(--border);
-    gap: var(--space-8);
-  }
-
-  .profile-contact {
-    margin-block-start: 0;
   }
 }
 
