@@ -25,7 +25,7 @@ export type CaseStudy = {
   summary: string;
   facts: Fact[];
   href?: string;
-  // Optional cover image for the work card, for example "/work/aftershoot-galleries/cover.webp".
+  // Optional image for the study's plate page in the selected-work book, for example "/work/aftershoot-galleries/cover.webp".
   cover?: string;
   blocks?: Block[];
 };

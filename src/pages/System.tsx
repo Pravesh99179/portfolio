@@ -7,6 +7,7 @@ import {
   CopyButton,
   CountUp,
   CursorFollower,
+  FlipBook,
   IconButton,
   Input,
   Magnetic,
@@ -134,6 +135,15 @@ export default function SystemPage() {
           <CursorFollower label="Follows you">
             <div className="specimen-area" />
           </CursorFollower>
+        </Specimen>
+        <Specimen name="FlipBook" note="drag, click an edge, or use the arrows">
+          <FlipBook
+            label="Specimen book"
+            cover={<span className="specimen-page">Cover</span>}
+            pages={["Inside cover", "Page 1", "Page 2", "Page 3", "Page 4", "Back page"].map((t) => (
+              <div key={t} className="specimen-page">{t}</div>
+            ))}
+          />
         </Specimen>
         <Specimen name="Reveal" note="this whole block uses it" >
           <span className="meta">Fades and lifts in on first view.</span>

@@ -132,6 +132,21 @@ export const bio = [
   "Outside work: photowalks with the design team, a slowly growing Medium habit, and strong opinions about Ant Design defaults.",
 ];
 
+// Copy for the selected-work book (components/WorkList.tsx). Counts and years come from the case studies.
+export const workBook = {
+  title: `${profile.firstName}'s selected work`,
+  kicker: "Portfolio",
+  open: "Open",
+  contents: "Contents",
+  epigraph: bio[0],
+  caseStudy: "Case study",
+  cta: "View in detail",
+  endTitle: "Have an interesting idea, or something to talk about?",
+  endBody: "A product to shape, a workflow that needs untangling, or just a design question you're chewing on. I'd love to hear it.",
+  endLink: "Get in touch",
+  colophon: `Set in Geist. Designed and built in React by ${profile.firstName}.`,
+};
+
 export const skills = [
   "Product design",
   "Workflow UX",

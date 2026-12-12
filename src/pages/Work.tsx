@@ -1,7 +1,7 @@
 import Contact from "../components/Contact";
 import PageIntro from "../components/PageIntro";
 import { FeaturedWork, MoreWork, WorkHeading } from "../components/WorkList";
-import { featured, moreWork } from "../content/caseStudies";
+import { moreWork } from "../content/caseStudies";
 
 export default function Work() {
   return (
@@ -11,8 +11,7 @@ export default function Work() {
         title="Work"
         lede="Case studies on product, workflow, and monetization, followed by shorter projects across product, marketing, and brand."
       />
-      <section className="block" aria-labelledby="cs-title">
-        <WorkHeading id="cs-title" label="Case studies" count={featured.length} />
+      <section className="block" aria-label="Case studies">
         <FeaturedWork />
       </section>
       <section className="block" aria-labelledby="more-title">

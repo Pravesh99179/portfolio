@@ -95,7 +95,7 @@ img {
 .topbar,
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 28fr) minmax(0, 44fr) minmax(0, 28fr);
+  grid-template-columns: minmax(320px, 22fr) minmax(0, 56fr) minmax(320px, 22fr);
 }
 
 .topbar {
@@ -477,8 +477,6 @@ dd {
 }
 
 .block,
-.cards,
-.card,
 .page-intro,
 .cs-header,
 .cs-section,
@@ -551,108 +549,320 @@ dd {
   color: var(--text-2);
 }
 
-/* Work cards */
+/* Selected work book: page content inside FlipBook. Sizes use cqi (1% of the page width). */
 
-.cards {
+.book-page {
+  position: relative;
   display: grid;
-  gap: var(--space-8);
-}
-
-.card {
-  display: grid;
-  gap: var(--space-2);
+  align-content: start;
+  gap: clamp(8px, 3.4cqi, 16px);
+  height: 100%;
+  padding: 8cqi 8cqi 12cqi;
+  color: var(--text);
+  font-size: clamp(11px, 3.9cqi, 14px);
+  line-height: 1.45;
   text-decoration: none;
 }
 
-.cover-frame {
-  display: block;
-  overflow: hidden;
-  border-radius: var(--radius);
+.book-page p {
+  margin: 0;
 }
 
-.cover {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: var(--radius);
-  background: var(--bg-2);
-  transition:
-    transform var(--dur-slow) var(--ease-out),
-    border-color var(--dur) var(--ease-out),
-    border-radius var(--dur-slow) var(--ease-out);
+.book-folio {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 4.5cqi;
+  color: var(--text-2);
+  font-size: clamp(10px, 3.2cqi, 12px);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
 }
 
-.card:hover img.cover {
-  transform: scale(1.04);
+.book-head,
+.book-kicker {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: 0;
+  color: var(--text-2);
+  font-size: clamp(10px, 3.4cqi, 13px);
+  font-weight: var(--weight-regular);
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
 }
 
-.cover-type {
-  aspect-ratio: 16 / 10;
+.book-small {
+  color: var(--text-2);
+  font-size: clamp(11px, 3.6cqi, 13px);
+}
+
+/* Cover */
+
+.book-cover {
   display: grid;
   grid-template-rows: auto 1fr auto;
   gap: var(--space-4);
-  border: 1px solid var(--border);
-  padding: clamp(20px, 3vw, 36px);
+  height: 100%;
+  padding: 9cqi 9cqi 9cqi 15cqi;
+  /* The spine crease. */
+  background: linear-gradient(var(--contrast-border), var(--contrast-border)) 7cqi 0 / 1px 100% no-repeat;
 }
 
-/* Typographic covers tilt up a touch and round out on hover, like picking up a card. */
-.card:hover .cover-type {
-  border-color: var(--border-strong);
-  border-radius: 24px;
-  transform: translateY(-4px) rotate(-0.6deg);
-}
-
-.cover-top {
+.book-cover-top,
+.book-cover-foot {
   display: flex;
   justify-content: space-between;
-  gap: var(--space-4);
+  align-items: baseline;
+  gap: var(--space-3);
+  color: var(--contrast-text-2);
+  font-size: clamp(10px, 3.4cqi, 13px);
+  line-height: 1.3;
 }
 
-.cover-company,
-.cover-index {
+.book-cover-title {
+  align-self: end;
+  max-width: 9ch;
+  font-size: clamp(28px, 13cqi, 60px);
+  line-height: 0.95;
+  font-weight: var(--weight-heading);
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.book-cover-open {
+  color: var(--contrast-text);
+  white-space: nowrap;
+}
+
+.book-cover-open span {
+  display: inline-block;
+  transition: transform var(--dur) var(--ease-spring);
+}
+
+.ds-book-cover:hover .book-cover-open span {
+  transform: translateX(3px);
+}
+
+/* Epigraph and contents (the first spread) */
+
+.book-epigraph {
+  align-content: center;
+  padding-inline: 11cqi;
+}
+
+.book-quote {
+  font-size: clamp(14px, 5.6cqi, 22px);
+  line-height: 1.3;
+  font-weight: var(--weight-heading);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.book-sign {
   color: var(--text-2);
-  font-size: 13px;
-  line-height: 18px;
+  font-size: clamp(11px, 3.6cqi, 13px);
+}
+
+.book-sign::before {
+  content: "— ";
+}
+
+.book-toc {
+  display: grid;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border-strong);
+}
+
+.book-toc-row {
+  display: grid;
+  grid-template-columns: 2.4em minmax(0, 1fr) auto;
+  gap: var(--space-2);
+  align-items: baseline;
+  border-bottom: 1px solid var(--border);
+  padding-block: clamp(8px, 3.4cqi, 14px);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.book-toc-index,
+.book-toc-page,
+.book-toc-company {
+  color: var(--text-2);
   font-variant-numeric: tabular-nums;
 }
 
-.cover-title {
+.book-toc-name {
+  display: grid;
+  font-weight: var(--weight-medium);
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.book-toc-company {
+  font-weight: var(--weight-regular);
+  font-size: 0.9em;
+}
+
+.book-toc-row:hover .book-toc-name {
+  transform: translateX(4px);
+}
+
+/* A study: the fact sheet on the left page, a brief introduction and its CTA on the right */
+
+.book-page :is(h3, dl, dd) {
+  margin: 0;
+}
+
+.book-details {
+  grid-template-rows: auto auto 1fr;
+}
+
+.book-name {
+  display: grid;
+  gap: var(--space-2);
+  margin-block-start: 6cqi;
+  font-size: clamp(24px, 11cqi, 48px);
+  line-height: 1;
+  font-weight: var(--weight-heading);
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.book-company {
+  color: var(--text-2);
+  font-size: clamp(11px, 3.6cqi, 14px);
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+}
+
+.book-facts {
+  display: grid;
   align-self: end;
-  max-width: 14ch;
-  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  border-top: 1px solid var(--border);
+  font-size: clamp(10px, 3.4cqi, 13px);
+}
+
+.book-fact {
+  display: grid;
+  grid-template-columns: 4.5em minmax(0, 1fr);
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--border);
+  padding-block: clamp(4px, 1.8cqi, 8px);
+}
+
+.book-fact dt {
+  color: var(--text-2);
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.book-intro {
+  grid-template-rows: auto minmax(64px, 1fr) auto auto auto;
+}
+
+.book-plate {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--paper-inset);
+}
+
+.book-plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Typographic plate on graph paper, for studies without a cover image. */
+.book-plate-type {
+  display: grid;
+  height: 100%;
+  padding: 5cqi 6cqi;
+  /* Graph lines at a softer weight than a border, so the plate's type leads in both themes. */
+  --grid-line: color-mix(in oklch, var(--border) 65%, transparent);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 8cqi 8cqi;
+  background-position: -1px -1px;
+}
+
+.book-plate-num {
+  align-self: end;
+  justify-self: end;
+  color: var(--text-2);
+  font-size: clamp(36px, 20cqi, 88px);
+  line-height: 0.85;
+  font-weight: var(--weight-regular);
+  letter-spacing: -0.07em;
+  font-variant-numeric: tabular-nums;
+}
+
+.book-title {
+  font-size: clamp(15px, 6.2cqi, 26px);
+  line-height: 1.12;
+  font-weight: var(--weight-heading);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.book-summary {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--text-2);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.book-cta {
+  justify-self: start;
+}
+
+/* The last spread: colophon, then the invitation to get in touch */
+
+.book-colophon,
+.book-end {
+  align-content: center;
+}
+
+.book-colophon {
+  justify-items: center;
+  text-align: center;
+}
+
+.book-fin {
+  font-size: clamp(32px, 16cqi, 72px);
+  line-height: 1;
+  font-weight: var(--weight-heading);
+  letter-spacing: -0.06em;
+}
+
+.book-colophon .book-small {
+  max-width: 24ch;
+}
+
+.book-end {
+  gap: clamp(12px, 5cqi, 24px);
+}
+
+.book-end-title {
+  font-size: clamp(20px, 8.4cqi, 36px);
   line-height: 1.05;
   font-weight: var(--weight-heading);
-  letter-spacing: -0.05em;
-  transition: transform var(--dur-slow) var(--ease-out);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
 }
 
-.card:hover .cover-title {
-  transform: translateX(6px);
+.book-end .book-small {
+  max-width: 32ch;
 }
 
-.cover-facts {
-  color: var(--text-2);
-  font-size: 13px;
-  line-height: 18px;
-  white-space: pre-wrap;
-}
-
-.card-caption {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-4);
-  font-size: 14px;
-  line-height: 20px;
-  font-variant-numeric: tabular-nums;
-}
-
-.card-name {
-  font-weight: var(--weight-medium);
-}
-
-.card:hover .card-name {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+@media (prefers-reduced-motion: reduce) {
+  .book-cover-open span,
+  .book-toc-name {
+    transform: none !important;
+  }
 }
 
 /* More work rows: numbered, with a fill that sweeps in from the left on hover. */
@@ -1341,7 +1551,7 @@ dd {
   inset: 0;
   z-index: 50;
   display: grid;
-  grid-template-columns: minmax(0, 28fr) minmax(0, 44fr) minmax(0, 28fr);
+  grid-template-columns: minmax(320px, 22fr) minmax(0, 56fr) minmax(320px, 22fr);
   pointer-events: none;
   opacity: 0;
   transition: opacity var(--dur) var(--ease-out);
@@ -1429,6 +1639,7 @@ code {
 
 .specimen-stage > .ds-marquee,
 .specimen-stage > .ds-follow,
+.specimen-stage > .ds-book,
 .specimen-col {
   flex: 1 1 100%;
   min-width: 0;
@@ -1448,6 +1659,13 @@ code {
 .specimen-link {
   font-size: 1.25rem;
   text-decoration: none;
+}
+
+.specimen-page {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: 14px;
 }
 
 .specimen-dot {

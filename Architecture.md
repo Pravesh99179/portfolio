@@ -28,7 +28,7 @@ src/
     Header.tsx              Nav with sliding pill, letter-roll labels, theme toggle, email button
     AsideLeft.tsx           Greeting, social links, focus areas
     AsideRight.tsx          Availability badge, portrait, facts, email with copy, grid hint
-    WorkList.tsx            FeaturedWork cards, MoreWork rows, WorkHeading
+    WorkList.tsx            FeaturedWork (selected work as a FlipBook), MoreWork rows, WorkHeading
     Contact.tsx             Closing "Let's talk" link used at the end of pages
     GridOverlay.tsx         Press G to show the layout grid
     PageIntro.tsx           Page title (word reveal) and lede, and it sets document.title
@@ -58,7 +58,7 @@ public/                     Static files: portrait (me.png light, me-dark.png da
 
 ## Layout
 
-- Desktop (above 1100px): a sticky top bar over three columns in a `28fr / 44fr / 28fr` grid. The side columns (`.aside`) are sticky and fill the viewport; only the middle column (`.main`) scrolls.
+- Desktop (above 1100px): a sticky top bar over three columns in a `22fr / 56fr / 22fr` grid, with the side columns never narrower than 320px. The side columns (`.aside`) are sticky and fill the viewport; only the middle column (`.main`) scrolls.
 - 1100px and below: the columns stack. The left intro shows only on Home, then the page, then the profile. The clock hides and the nav moves to a second row.
 - 560px and below: fact grids go to one column and the timeline switches to stacked bars.
 - `App.tsx` wraps the routes in `<div key={pathname} className="page-enter">`, so every route change replays the page-enter animation. It also scrolls to the top on route change.

@@ -41,8 +41,7 @@ export default function Home() {
 
       <Marquee className="ticker" items={tickerItems} aria-label="Skills" duration={45} />
 
-      <section className="block" aria-labelledby="work-title">
-        <WorkHeading id="work-title" label="Selected work" count={featured.length} />
+      <section className="block" aria-label="Selected work">
         <FeaturedWork />
       </section>
 

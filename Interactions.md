@@ -26,12 +26,13 @@ All timings come from the motion tokens in `src/design-system/foundations/tokens
 | --- | --- | --- | --- |
 | `RollText` | Letter-roll hover: letters slide up and a copy rolls in from below, staggered 14ms per letter. Triggered by the closest `a`, `button` or `.ds-roll-trigger`. | Nav links, identity, all `Button` labels, "Let's talk" | No movement |
 | `SplitReveal` | Words rise out of a mask one by one (default 32ms stagger) when on screen. `offset` lets two in one heading stagger as one. | Home statement, every `PageIntro` title, case study titles | Shown at once |
-| `Reveal` | Fade plus an 18px lift the first time it enters the viewport. `index` staggers lists. | Work cards, rows, principles, roles, tools, contact rows, case-study sections | Shown at once |
+| `Reveal` | Fade plus an 18px lift the first time it enters the viewport. `index` staggers lists. | The selected-work book, rows, principles, roles, tools, contact rows, case-study sections | Shown at once |
 | `Marquee` | Infinite ticker; the track is rendered twice and slid -50%. Pauses on hover, with faded edges. | Home skills ticker, About companies strip | Static wrapping row |
 | `CountUp` | Counts 0 → value with an ease-out cubic over 1.4s when on screen. Only for real, derived numbers. | Home stats | Final value |
 | `Magnetic` | Content leans toward the pointer (strength × offset) and springs back on leave. | Closing CTA arrow | Off |
-| `CursorFollower` | A pill trails the pointer over an area with a 0.2 lerp per frame, and scales in with a spring. | Selected work cards ("View case study") | Follows without lag; off on touch |
+| `CursorFollower` | A pill trails the pointer over an area with a 0.2 lerp per frame, and scales in with a spring. | `/system` specimen (not used on the site pages now) | Follows without lag; off on touch |
 | `ScrollProgress` | A 2px bar that fills with page scroll. Uses CSS `animation-timeline: scroll()` with a JS fallback. | Case study pages | Still works (it reports position, it isn't decoration) |
+| `FlipBook` | Leaves turn around the spine with `rotateY` (`--dur-reveal`, `--ease-in-out`). Turn with the arrow buttons, ← → keys, a click on a page edge, or by dragging/swiping a page: the leaf follows the pointer and completes past 30% of a page, otherwise falls back. Hovering an edge with a mouse lifts the page 16° (`--dur-slow`). Turning several leaves at once staggers them 2 × `--stagger` apart. Closed, the cover is centered and slides over as the book opens; the cover nudges open once (26°) when first scrolled into view. A drag never opens the link under it. | Selected work on Home and Work (`WorkList.tsx`), `/system` | Pages switch instantly; no hint or lift. Dragging still works since it is direct manipulation |
 
 ## Atom-level micro-interactions
 
@@ -57,7 +58,8 @@ All timings come from the motion tokens in `src/design-system/foundations/tokens
 | Wave | `AsideLeft.tsx`, `.hello .wave` | The "!" in "Hello!" wiggles once on load and again on hover. |
 | Focus list slide | `AsideLeft.tsx`, `.focus-mark` | Hovering a focus area reveals a spinning ◆ that pushes the text right. |
 | Portrait tilt | `AsideRight.tsx`, `.portrait-frame` | On hover the frame rotates 2.5°, rounds its corners and the photo zooms slightly. |
-| Card pick-up | `WorkList.tsx`, `.cover-type` | The typographic cover lifts 4px, tilts -0.6°, rounds to 24px, and the title slides 6px. |
+| Book page hovers | `WorkList.tsx`, `.book-*` in `styles.css` | Pages themselves are not links: each study's "View in detail" and the last page's "Get in touch" are `Button`s with the usual arrow nudge and press. Contents rows slide 4px. The cover's "Open →" arrow nudges 3px. A drag that starts on a button still turns the page and doesn't follow the link. |
+| Book position memory | `WorkList.tsx` | The open spread is kept in `sessionStorage`, so returning from a case study reopens the same page. |
 | Row sweep | `WorkList.tsx`, `.row::before` | A `--bg-2` fill sweeps in from the left and the index number nudges right. |
 | Timeline grow | `Timeline.tsx` | Bars grow from their start date with `scaleX`, 90ms apart, when the chart scrolls in. Hovering a row darkens its bar. |
 | Tool slide | `About.tsx`, `.tools li` | Toolkit cards slide 6px right with a spring. |

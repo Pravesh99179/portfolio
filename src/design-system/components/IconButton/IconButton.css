@@ -19,6 +19,12 @@
   color: var(--text);
 }
 
+.ds-icon-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+  pointer-events: none;
+}
+
 .ds-icon-button svg {
   width: 15px;
   height: 15px;

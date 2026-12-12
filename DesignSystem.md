@@ -18,6 +18,7 @@ A live reference of everything below is at **`/system`** (`src/pages/System.tsx`
 | Group | Tokens |
 | --- | --- |
 | Color | `--bg`, `--bg-2`, `--text`, `--text-2`, `--border`, `--border-strong`, `--bar-muted`, `--focus`, `--contrast-bg`, `--contrast-text`, `--contrast-text-2`, `--contrast-border` |
+| Paper | `--paper` (a sheet: white in light, raised grey in dark), `--paper-inset` (a recessed area on a sheet), `--shade` (fold shading, always a darkening), `--shadow` (drop shadow), `--cover` (hard cover). Used by `FlipBook`; each has its own light and dark value so the book reads as a lifted object on both backgrounds. |
 | Theme art | `--show-on-light`, `--show-on-dark`: `block` or `none` by theme. Use them as `display` values on art that has light and dark versions (the portrait). |
 | Type | `--font-sans`, `--font-mono`, `--weight-regular` 400, `--weight-heading` 450, `--weight-medium` 500, `--weight-semibold` 600 |
 | Space | `--space-1` 4 · `-2` 8 · `-3` 12 · `-4` 16 · `-6` 24 · `-8` 32 · `-12` 48 · `-16` 64 · `-24` 96 (px) |
@@ -31,7 +32,7 @@ Dark values are set twice, under `@media (prefers-color-scheme: dark)` (guarded 
 | Component | Use it for | Key props |
 | --- | --- | --- |
 | `Button` | Every button and button-styled link | `variant` primary / secondary / ghost · `size` sm / md / lg · `iconEnd` · `roll` · and one of `to` (route), `href` (anchor), or neither (`<button>`) |
-| `IconButton` | Icon-only actions (theme toggle) | `label` (required, becomes aria-label and title) |
+| `IconButton` | Icon-only actions (theme toggle, book arrows) | `label` (required, becomes aria-label and title) · `disabled` fades it to 40% |
 | `ArrowLink` | Inline text links with an arrow | `to` or `href` (external gets ↗ and a new tab) · `tone` default / muted · `back` |
 | `Input`, `Textarea` | Form fields | `label` (required) · `hint` · all native input props |
 | `Badge` | Non-interactive status pills | `tone` neutral / live (pulsing dot) |
@@ -43,7 +44,26 @@ Dark values are set twice, under `@media (prefers-color-scheme: dark)` (guarded 
 
 These are documented in detail, with where each one is used, in [Interactions.md](Interactions.md).
 
-`RollText`, `Reveal`, `SplitReveal`, `Marquee`, `CountUp`, `Magnetic`, `CursorFollower`, `ScrollProgress`.
+`RollText`, `Reveal`, `SplitReveal`, `Marquee`, `CountUp`, `Magnetic`, `CursorFollower`, `ScrollProgress`, `FlipBook`.
+
+### FlipBook
+
+A book whose pages turn in 3D. Two-page spreads when the book is 520px wide or more, one page at a time below that.
+
+| Prop | Notes |
+| --- | --- |
+| `label` | Accessible name of the book region |
+| `cover` | Front of the hard cover (`--cover` background, `--contrast-text` type). The whole cover is a button that opens the book |
+| `pages` | Inside pages in reading order: left, right, left, right… Index 0 is the inside of the cover. With an even count the last page is the static back page. In single-page mode only right-hand (odd) pages show, so make them work alone |
+| `spread` · `onSpreadChange` | Controlled spread: 0 is the cover, 1 the first opening. Or pass `defaultSpread` |
+| `describe` | `(spread, last) => string` for the status between the arrows |
+| `hint` | Instruction under the book; defaults differ for mouse and touch |
+
+Every page face is an inline-size container named `page`, so page content can size type with `cqi` units. Hidden faces are `inert`, so only the visible pages take focus.
+
+```tsx
+<FlipBook label="Selected work" cover={<Cover />} pages={pages} spread={spread} onSpreadChange={setSpread} />
+```
 
 ## Hooks and helpers
 

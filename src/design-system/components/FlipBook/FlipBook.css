@@ -1,0 +1,273 @@
+/*
+ * FlipBook. Each leaf turns around the spine with rotateY; its front and back are two faces
+ * with backface-visibility hidden. Every face is an inline-size container named "page", so
+ * page content can size itself with cqi units (1cqi = 1% of the page width).
+ */
+
+.ds-book {
+  width: 100%;
+  max-width: 880px;
+  margin-inline: auto;
+}
+
+.ds-book-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  user-select: none;
+  -webkit-user-select: none;
+  /* Vertical scrolling stays with the browser; sideways drags turn pages. */
+  touch-action: pan-y;
+}
+
+.ds-book[data-mode="single"] .ds-book-stage {
+  max-width: 420px;
+  margin-inline: auto;
+  aspect-ratio: 3 / 4;
+  /* A page turning over the spine is clipped there, so it reads as folding away. */
+  overflow-x: clip;
+}
+
+.ds-book-spread {
+  position: absolute;
+  inset: 0;
+  perspective: 2200px;
+  transition: transform var(--dur-reveal) var(--ease-in-out);
+}
+
+/* Closed, the cover is centered; opened, the spread is. */
+.ds-book-spread[data-pos="closed"] {
+  transform: translateX(-25%);
+}
+
+.ds-book-spread[data-pos="end"] {
+  transform: translateX(25%);
+}
+
+/* The halves every leaf and the base sit in. */
+.ds-book-leaf,
+.ds-book-block {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+}
+
+.ds-book[data-mode="single"] :is(.ds-book-leaf, .ds-book-block--right) {
+  left: 0;
+  width: 100%;
+}
+
+/* Page blocks under each stack, with offset lines for the edges of the pages beneath. */
+.ds-book-block {
+  border: 1px solid var(--border);
+  background: var(--paper);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-out);
+}
+
+.ds-book-block[data-shown] {
+  opacity: 1;
+}
+
+.ds-book-block--right {
+  border-radius: 0 var(--radius) var(--radius) 0;
+  box-shadow:
+    3px 2px 0 -1px var(--paper),
+    3px 2px 0 0 var(--border),
+    6px 4px 0 -1px var(--paper),
+    6px 4px 0 0 var(--border),
+    0 28px 48px -24px var(--shadow);
+}
+
+.ds-book-block--left {
+  left: 0;
+  border-radius: var(--radius) 0 0 var(--radius);
+  box-shadow:
+    -3px 2px 0 -1px var(--paper),
+    -3px 2px 0 0 var(--border),
+    -6px 4px 0 -1px var(--paper),
+    -6px 4px 0 0 var(--border),
+    0 28px 48px -24px var(--shadow);
+}
+
+.ds-book-leaf {
+  --angle: 0deg;
+  --peek: 0deg;
+  z-index: var(--z);
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--angle) + var(--peek)));
+  transition: transform var(--dur-reveal) var(--ease-in-out);
+  /* Leaves turned together leave one after another. */
+  transition-delay: calc(var(--order, 0) * var(--stagger) * 2);
+}
+
+.ds-book-leaf[data-flipped] {
+  --angle: -180deg;
+}
+
+.ds-book-leaf[data-peek] {
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.ds-book-leaf[data-peek="next"] {
+  --peek: -16deg;
+}
+
+.ds-book-leaf[data-peek="prev"] {
+  --peek: 16deg;
+}
+
+.ds-book-leaf[data-dragging] {
+  z-index: 1000;
+  transform: rotateY(var(--drag, var(--angle)));
+  transition: none;
+}
+
+.ds-book-leaf[data-hint] {
+  animation: ds-book-hint 1.3s var(--ease-in-out) 200ms both;
+}
+
+@keyframes ds-book-hint {
+  0%,
+  100% {
+    transform: rotateY(0deg);
+  }
+  45% {
+    transform: rotateY(-26deg);
+  }
+}
+
+.ds-book-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  color: var(--text);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  container: page / inline-size;
+}
+
+.ds-book-face > * {
+  min-width: 0;
+  min-height: 0;
+}
+
+/* The fold: a soft shade along the spine edge of every page. */
+.ds-book-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to right, var(--shade), transparent 7%);
+}
+
+.ds-book-face--front {
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.ds-book-face--back {
+  border-radius: var(--radius) 0 0 var(--radius);
+  transform: rotateY(180deg);
+}
+
+.ds-book-face--back::after {
+  background: linear-gradient(to left, var(--shade), transparent 7%);
+}
+
+.ds-book-face--base {
+  inset: 0 0 0 50%;
+  z-index: 0;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.ds-book[data-mode="single"] .ds-book-face--base {
+  inset: 0;
+}
+
+.ds-book-face--cover {
+  border-color: var(--contrast-border);
+  background: var(--cover);
+  color: var(--contrast-text);
+}
+
+.ds-book-cover {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.ds-book-cover:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -4px;
+}
+
+/* Page edges: click to turn, hover to lift the page a little. */
+.ds-book-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2000;
+  width: max(28px, 7%);
+  cursor: pointer;
+}
+
+.ds-book-edge--next {
+  right: 0;
+}
+
+.ds-book-edge--prev {
+  left: 0;
+}
+
+.ds-book-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-block-start: var(--space-6);
+}
+
+.ds-book-status {
+  min-width: 8ch;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.ds-book-hint {
+  margin-inline-start: auto;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-book-spread,
+  .ds-book-leaf,
+  .ds-book-block {
+    transition: none;
+  }
+
+  .ds-book-leaf[data-hint] {
+    animation: none;
+  }
+
+  .ds-book-leaf[data-peek] {
+    --peek: 0deg;
+  }
+}

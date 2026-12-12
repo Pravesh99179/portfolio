@@ -26,6 +26,7 @@ export { Marquee } from "./components/Marquee/Marquee";
 export { CountUp } from "./components/CountUp/CountUp";
 export { Magnetic } from "./components/Magnetic/Magnetic";
 export { CursorFollower } from "./components/CursorFollower/CursorFollower";
+export { FlipBook } from "./components/FlipBook/FlipBook";
 export { ScrollProgress } from "./components/ScrollProgress/ScrollProgress";
 
 // Hooks and helpers

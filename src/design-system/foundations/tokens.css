@@ -20,6 +20,12 @@
   --contrast-text: oklch(0.946 0 0);
   --contrast-text-2: oklch(0.72 0 0);
   --contrast-border: oklch(1 0 0 / 0.24);
+  /* Paper surfaces (the flip book): a sheet, an inset on it, a fold shade, a drop shadow, a hard cover. */
+  --paper: oklch(1 0 0);
+  --paper-inset: oklch(0.975 0 0);
+  --shade: oklch(0 0 0 / 0.11);
+  --shadow: oklch(0 0 0 / 0.16);
+  --cover: oklch(0.205 0 0);
   /* Which portrait art shows: black-on-white in light, white-on-black in dark. */
   --show-on-light: block;
   --show-on-dark: none;
@@ -66,6 +72,11 @@
     --bar-muted: oklch(0.39 0 0);
     --focus: oklch(71.7% 0.1648 250.794);
     --contrast-bg: oklch(0.16 0 0);
+    --paper: oklch(0.16 0 0);
+    --paper-inset: oklch(0.125 0 0);
+    --shade: oklch(0 0 0 / 0.7);
+    --shadow: oklch(0 0 0 / 0.9);
+    --cover: oklch(0.27 0 0);
     --show-on-light: none;
     --show-on-dark: block;
   }
@@ -82,6 +93,11 @@
   --bar-muted: oklch(0.39 0 0);
   --focus: oklch(71.7% 0.1648 250.794);
   --contrast-bg: oklch(0.16 0 0);
+  --paper: oklch(0.16 0 0);
+  --paper-inset: oklch(0.125 0 0);
+  --shade: oklch(0 0 0 / 0.7);
+  --shadow: oklch(0 0 0 / 0.9);
+  --cover: oklch(0.27 0 0);
   --show-on-light: none;
   --show-on-dark: block;
 }
